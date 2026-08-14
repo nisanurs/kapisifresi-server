@@ -163,46 +163,279 @@ app.get('/', (req, res) => {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Akıllı Kapı Yönetim Paneli</title>
+        <title>Kapı Kontrol Paneli</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
         <style>
-            * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-            body { background: #f0f2f5; margin: 0; padding: 24px; color: #1c1e21; }
-            .container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
-            .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-            h2 { margin-top: 0; font-size: 18px; color: #111; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; }
-            table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-            th, td { text-align: left; padding: 10px; border-bottom: 1px solid #edf0f2; font-size: 14px; }
-            th { background: #f8f9fa; font-weight: 600; color: #65676b; }
-            .badge { padding: 4px 8px; border-radius: 6px; font-weight: 600; font-size: 11px; }
-            .badge-success { background: #e6f4ea; color: #137333; }
-            .badge-danger { background: #fce8e6; color: #c5221f; }
-            .badge-role { background: #e8f0fe; color: #1a73e8; }
-            .form-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-            input, select { padding: 8px 12px; border: 1px solid #ccd0d5; border-radius: 6px; }
-            button { padding: 9px 16px; border: none; background: #1877f2; color: white; border-radius: 6px; font-weight: 600; cursor: pointer; }
-            button.delete-btn { background: #dc3545; padding: 4px 8px; font-size: 12px; }
+            :root {
+                --bg: #fdf1e4;
+                --panel: #fffaf2;
+                --panel-2: #fdeee0;
+                --line: #f2d9bf;
+                --text: #5b4335;
+                --text-dim: #b08a6f;
+                --brass: #ef8354;
+                --brass-soft: #fbe0cf;
+                --ok: #4f9d6e;
+                --ok-dim: #e2f2e6;
+                --bad: #e2626b;
+                --bad-dim: #fbe3e2;
+            }
+            * { box-sizing: border-box; }
+            body {
+                margin: 0;
+                background-color: var(--bg);
+                background-image:
+                    radial-gradient(circle at 12% -10%, rgba(239,131,84,0.14), transparent 45%),
+                    radial-gradient(circle at 90% 10%, rgba(255,209,161,0.25), transparent 40%),
+                    url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='220'%20height='220'%3E%3Cg%20fill='none'%20stroke='%23ef8354'%20stroke-width='3'%20opacity='0.09'%3E%3Cg%20transform='translate(18,26)%20rotate(-8)'%3E%3Crect%20x='0'%20y='18'%20width='34'%20height='26'%20rx='7'/%3E%3Cpath%20d='M6%2018v-6a11%2011%200%200%201%2022%200v6'/%3E%3Ccircle%20cx='17'%20cy='31'%20r='2.4'%20fill='%23ef8354'%20stroke='none'/%3E%3C/g%3E%3Cg%20transform='translate(150,86)%20rotate(16)%20scale(0.75)'%3E%3Crect%20x='0'%20y='18'%20width='34'%20height='26'%20rx='7'/%3E%3Cpath%20d='M6%2018v-6a11%2011%200%200%201%2022%200v6'/%3E%3Ccircle%20cx='17'%20cy='31'%20r='2.4'%20fill='%23ef8354'%20stroke='none'/%3E%3C/g%3E%3Cg%20transform='translate(58,152)%20rotate(-18)%20scale(1.2)'%3E%3Crect%20x='0'%20y='18'%20width='34'%20height='26'%20rx='7'/%3E%3Cpath%20d='M6%2018v-6a11%2011%200%200%201%2022%200v6'/%3E%3Ccircle%20cx='17'%20cy='31'%20r='2.4'%20fill='%23ef8354'%20stroke='none'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+                background-repeat: no-repeat, no-repeat, repeat;
+                background-attachment: fixed, fixed, fixed;
+                color: var(--text);
+                font-family: 'Nunito', sans-serif;
+                padding: 28px 20px 60px;
+            }
+
+            /* ---- Header: keypad-strip signature element ---- */
+            .topbar {
+                max-width: 1180px;
+                margin: 0 auto 26px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                flex-wrap: wrap;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+            }
+            .brand-mark {
+                width: 42px; height: 42px;
+                border-radius: 13px;
+                background: linear-gradient(155deg, #ffb27a, var(--brass));
+                display: flex; align-items: center; justify-content: center;
+                font-size: 19px;
+                box-shadow: 0 0 0 1px rgba(239,131,84,0.25), 0 6px 18px rgba(239,131,84,0.22);
+            }
+            .brand h1 {
+                font-family: 'Fredoka', sans-serif;
+                font-weight: 600;
+                font-size: 21px;
+                margin: 0;
+                letter-spacing: 0.2px;
+                color: #4a3728;
+            }
+            .brand p {
+                margin: 2px 0 0;
+                font-size: 11.5px;
+                color: var(--text-dim);
+                letter-spacing: 0.4px;
+                text-transform: uppercase;
+            }
+            .status-strip {
+                display: flex;
+                gap: 8px;
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-radius: 20px;
+                padding: 9px 16px;
+                align-items: center;
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--text-dim);
+                box-shadow: 0 4px 14px rgba(239,131,84,0.08);
+            }
+            .dot {
+                width: 8px; height: 8px; border-radius: 50%;
+                background: var(--ok);
+                box-shadow: 0 0 0 3px var(--ok-dim);
+                animation: pulse 2.2s ease-in-out infinite;
+            }
+            @keyframes pulse {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0.45; }
+            }
+
+            .container {
+                max-width: 1180px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: 380px 1fr;
+                gap: 18px;
+                align-items: start;
+            }
+            @media (max-width: 860px) {
+                .container { grid-template-columns: 1fr; }
+            }
+
+            .card {
+                background: var(--panel);
+                border: 1px solid var(--line);
+                border-radius: 18px;
+                padding: 22px;
+                box-shadow: 0 8px 24px rgba(180,120,80,0.07);
+            }
+
+            .eyebrow {
+                font-family: 'Fredoka', sans-serif;
+                font-size: 11px;
+                letter-spacing: 1.4px;
+                text-transform: uppercase;
+                color: var(--brass);
+                margin: 0 0 4px;
+                font-weight: 600;
+            }
+            .card h2 {
+                font-family: 'Fredoka', sans-serif;
+                margin: 0 0 18px;
+                font-size: 17px;
+                font-weight: 600;
+                color: #4a3728;
+                padding-bottom: 14px;
+                border-bottom: 1px dashed var(--line);
+            }
+
+            .form-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+            label.field-label {
+                font-size: 10.5px; color: var(--text-dim); text-transform: uppercase;
+                letter-spacing: 0.8px; margin-bottom: -4px;
+            }
+            input, select {
+                padding: 10px 12px;
+                background: var(--panel-2);
+                border: 1px solid var(--line);
+                color: var(--text);
+                border-radius: 10px;
+                font-family: 'Nunito', sans-serif;
+                font-weight: 600;
+                font-size: 13.5px;
+            }
+            input:focus, select:focus {
+                outline: none;
+                border-color: var(--brass);
+                box-shadow: 0 0 0 3px rgba(239,131,84,0.16);
+            }
+            input::placeholder { color: #c8a68c; font-weight: 500; }
+
+            button {
+                padding: 11px 16px;
+                border: none;
+                background: linear-gradient(135deg, #ffb27a, var(--brass));
+                color: #fff8f2;
+                border-radius: 10px;
+                font-weight: 700;
+                font-family: 'Fredoka', sans-serif;
+                font-size: 13.5px;
+                letter-spacing: 0.2px;
+                cursor: pointer;
+                transition: filter 0.15s ease, transform 0.15s ease;
+                box-shadow: 0 6px 16px rgba(239,131,84,0.28);
+            }
+            button:hover { filter: brightness(1.06); }
+            button:active { transform: translateY(1px); }
+            button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+            button.delete-btn {
+                background: transparent;
+                color: var(--bad);
+                border: 1px solid rgba(226,98,107,0.35);
+                padding: 5px 10px;
+                font-size: 11px;
+                box-shadow: none;
+            }
+            button.delete-btn:hover { background: var(--bad-dim); filter: none; }
+
+            table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+            th, td {
+                text-align: left;
+                padding: 10px 8px;
+                border-bottom: 1px solid var(--line);
+                font-size: 12.5px;
+            }
+            th {
+                color: var(--text-dim);
+                font-weight: 500;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                font-size: 10.5px;
+            }
+            tbody tr:hover { background: rgba(239,131,84,0.05); }
+            tbody:empty::after,
+            #passwordList:empty, #logList:empty {}
+            .empty-row td {
+                color: var(--text-dim);
+                text-align: center;
+                padding: 24px 8px;
+                font-style: normal;
+            }
+
+            .badge {
+                padding: 3px 9px;
+                border-radius: 20px;
+                font-weight: 600;
+                font-size: 10.5px;
+                letter-spacing: 0.3px;
+                text-transform: uppercase;
+                display: inline-block;
+            }
+            .badge-success { background: var(--ok-dim); color: var(--ok); }
+            .badge-danger { background: var(--bad-dim); color: var(--bad); }
+            .badge-role { background: var(--brass-soft); color: #c1652f; }
+
+            code.code-pill {
+                background: var(--panel-2);
+                border: 1px solid var(--line);
+                padding: 2px 8px;
+                border-radius: 8px;
+                font-family: 'JetBrains Mono', monospace;
+                font-weight: 600;
+                letter-spacing: 1px;
+                color: #6b4a34;
+            }
         </style>
     </head>
     <body>
-        <h1 style="text-align:center; margin-bottom: 24px;">🚪 Kapı Yetki & Log Paneli</h1>
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-mark">🔐</div>
+                <div>
+                    <h1>Kapı Kontrol Paneli</h1>
+                    <p>Erişim Yetkileri &amp; Giriş Kayıtları</p>
+                </div>
+            </div>
+            <div class="status-strip"><span class="dot"></span> BAĞLANTI CANLI &middot; SSE AKTİF</div>
+        </div>
+
         <div class="container">
             <div class="card">
-                <h2>🔑 Şifre Oluştur</h2>
+                <p class="eyebrow">Yeni Kayıt</p>
+                <h2>Şifre Oluştur</h2>
                 <form action="/api/passwords/add" method="POST" class="form-group">
-                    <input type="text" name="code" placeholder="4 Haneli Şifre" required maxlength="10">
-                    <select name="role">
+                    <label class="field-label" for="codeInput">Şifre</label>
+                    <input id="codeInput" type="text" name="code" placeholder="Örn. 4821" required maxlength="10">
+
+                    <label class="field-label" for="roleSelect">Rol</label>
+                    <select id="roleSelect" name="role">
                         <option value="admin">Admin</option>
                         <option value="user" selected>Kullanıcı / Sakin</option>
                         <option value="guest">Ziyaretçi</option>
                         <option value="cleaner">Hizmet / Temizlik</option>
                     </select>
+
+                    <label class="field-label" for="typeSelect">Tip</label>
                     <select name="type" id="typeSelect" onchange="toggleDuration()">
                         <option value="permanent">Kalıcı Şifre</option>
                         <option value="temporary">Süreli Ziyaretçi</option>
                     </select>
+
                     <input type="number" name="duration_hours" id="durationInput" placeholder="Geçerlilik (Saat)" style="display:none;" value="24">
+
                     <button type="submit">Şifreyi Kaydet</button>
                 </form>
+
                 <table>
                     <thead>
                         <tr><th>Kod</th><th>Rol</th><th>Tip</th><th>İşlem</th></tr>
@@ -212,7 +445,8 @@ app.get('/', (req, res) => {
             </div>
 
             <div class="card">
-                <h2>📋 Canlı & Çevrimdışı Log Kayıtları</h2>
+                <p class="eyebrow">Aktivite</p>
+                <h2>Canlı &amp; Çevrimdışı Giriş Kayıtları</h2>
                 <table>
                     <thead>
                         <tr><th>Zaman</th><th>Girilen Kod</th><th>Rol</th><th>Durum</th></tr>
@@ -228,13 +462,15 @@ app.get('/', (req, res) => {
                 document.getElementById('durationInput').style.display = isTemp ? 'block' : 'none';
             }
 
-            async function loadData() {
-                const res = await fetch('/api/dashboard-data');
-                const data = await res.json();
-
-                document.getElementById('passwordList').innerHTML = data.passwords.map(p => \`
+            function renderPasswords(passwords) {
+                const el = document.getElementById('passwordList');
+                if (!passwords || passwords.length === 0) {
+                    el.innerHTML = '<tr class="empty-row"><td colspan="4">Henüz kayıtlı şifre yok</td></tr>';
+                    return;
+                }
+                el.innerHTML = passwords.map(p => \`
                     <tr>
-                        <td><b>\${p.code}</b></td>
+                        <td><code class="code-pill">\${p.code}</code></td>
                         <td><span class="badge badge-role">\${p.role}</span></td>
                         <td>\${p.type === 'temporary' ? '⏳ Süreli' : 'Sürekli'}</td>
                         <td>
@@ -245,13 +481,20 @@ app.get('/', (req, res) => {
                         </td>
                     </tr>
                 \`).join('');
+            }
 
-                document.getElementById('logList').innerHTML = data.logs.map(l => {
+            function renderLogs(logs) {
+                const el = document.getElementById('logList');
+                if (!logs || logs.length === 0) {
+                    el.innerHTML = '<tr class="empty-row"><td colspan="4">Henüz giriş kaydı yok</td></tr>';
+                    return;
+                }
+                el.innerHTML = logs.map(l => {
                     const statusClass = l.access_granted ? 'badge-success' : 'badge-danger';
                     return \`
                         <tr>
                             <td>\${l.timestamp}</td>
-                            <td>\${l.entered_code}</td>
+                            <td><code class="code-pill">\${l.entered_code}</code></td>
                             <td><span class="badge badge-role">\${l.role || '-'}</span></td>
                             <td><span class="badge \${statusClass}">\${l.access_granted ? 'AÇILDI' : 'REDDEDİLDİ'}</span></td>
                         </tr>
@@ -259,9 +502,29 @@ app.get('/', (req, res) => {
                 }).join('');
             }
 
+            // Şifreler ve loglar birbirinden bağımsız yüklenir:
+            // biri hata verse bile diğer panel çalışmaya devam eder.
+            async function loadData() {
+                try {
+                    const res = await fetch('/api/dashboard-data');
+                    if (!res.ok) throw new Error('dashboard-data isteği başarısız');
+                    const data = await res.json();
+
+                    try { renderPasswords(data.passwords); }
+                    catch (e) { console.error('Şifre listesi çizilemedi:', e); }
+
+                    try { renderLogs(data.logs); }
+                    catch (e) { console.error('Log listesi çizilemedi:', e); }
+                } catch (e) {
+                    console.error('Panel verisi alınamadı:', e);
+                }
+            }
+
             loadData();
+
             const evtSource = new EventSource("/api/events");
             evtSource.onmessage = () => loadData();
+            evtSource.onerror = () => console.warn('SSE bağlantısı kesildi, otomatik yeniden bağlanılacak.');
         </script>
     </body>
     </html>
