@@ -24,7 +24,7 @@ const db = new sqlite3.Database('./database.db', (err) => {
             timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
         )`);
 
-        // Şifreler Tablosu (Rol ve Süre Alanları Eklendi)
+        // Şifreler Tablosu
         db.run(`CREATE TABLE IF NOT EXISTS passwords (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             code TEXT UNIQUE,
@@ -37,8 +37,8 @@ const db = new sqlite3.Database('./database.db', (err) => {
                     const stmt = db.prepare("INSERT INTO passwords (code, role, type, valid_until) VALUES (?, ?, ?, ?)");
                     stmt.run("1234", "admin", "permanent", 0);
                     stmt.run("5555", "cleaner", "permanent", 0);
-                    // 24 saat geçerli örnek ziyaretçi şifresi (Unix epoch saniyesi)
-                    const visitorExpire = Math.floor(Date.now() / 1000) + 86400;
+                    // 2 dakika geçerli örnek ziyaretçi şifresi
+                    const visitorExpire = Math.floor(Date.now() / 1000) + 120;
                     stmt.run("9876", "guest", "temporary", visitorExpire);
                     stmt.finalize();
                 }
@@ -68,13 +68,13 @@ app.get('/api/events', (req, res) => {
 
 // 1. ESP32 İçin Şifre & Yetki Listesi
 app.get('/api/passwords', (req, res) => {
-    db.all("SELECT code, role, type, valid_until FROM passwords", [], (err, rows) => {
+    db.all("SELECT * FROM logs ORDER BY timestamp DESC, id DESC LIMIT 50", [], (err, logs) => {
         if (err) return res.status(500).json({ error: err.message });
         res.json({ passwords: rows });
     });
 });
 
-// 2. ESP32 Tekil Canlı Log Kaydı (404 Hatasını Çözen Kısım)
+// 2. ESP32 Tekil Canlı Log Kaydı
 app.post('/api/logs', (req, res) => {
     const { entered_code, access_granted, role } = req.body;
     const stmt = db.prepare("INSERT INTO logs (entered_code, access_granted, role) VALUES (?, ?, ?)");
@@ -114,7 +114,7 @@ app.post('/api/logs/batch', (req, res) => {
 
 // 4. Web Dashboard Verisi
 app.get('/api/dashboard-data', (req, res) => {
-    db.all("SELECT * FROM logs ORDER BY timestamp DESC LIMIT 50", [], (err, logs) => {
+    ("SELECT * FROM logs ORDER BY timestamp DESC LIMIT 50", [], (err, logs) => {
         if (err) return res.status(500).json({ error: err.message });
 
         db.all("SELECT * FROM passwords", [], (err, passwords) => {
@@ -124,14 +124,14 @@ app.get('/api/dashboard-data', (req, res) => {
     });
 });
 
-// 5. Panelden Şifre / Ziyaretçi Kodu Ekleme
+// 5. Panelden Şifre / Ziyaretçi Kodu Ekleme (Dakika Bazlı)
 app.post('/api/passwords/add', (req, res) => {
-    const { code, role, type, duration_hours } = req.body;
+    const { code, role, type, duration_minutes } = req.body;
     if (!code) return res.status(400).send("Şifre boş olamaz.");
 
     let valid_until = 0;
-    if (type === 'temporary' && duration_hours) {
-        valid_until = Math.floor(Date.now() / 1000) + (parseInt(duration_hours) * 3600);
+    if (type === 'temporary' && duration_minutes) {
+        valid_until = Math.floor(Date.now() / 1000) + Math.floor(parseFloat(duration_minutes) * 60);
     }
 
     db.run(
@@ -164,7 +164,7 @@ app.get('/', (req, res) => {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Kapı Kontrol Paneli</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.googleapis.com">db.all
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
         <style>
@@ -197,7 +197,6 @@ app.get('/', (req, res) => {
                 padding: 28px 20px 60px;
             }
 
-            /* ---- Header: keypad-strip signature element ---- */
             .topbar {
                 max-width: 1180px;
                 margin: 0 auto 26px;
@@ -363,8 +362,6 @@ app.get('/', (req, res) => {
                 font-size: 10.5px;
             }
             tbody tr:hover { background: rgba(239,131,84,0.05); }
-            tbody:empty::after,
-            #passwordList:empty, #logList:empty {}
             .empty-row td {
                 color: var(--text-dim);
                 text-align: center;
@@ -431,7 +428,7 @@ app.get('/', (req, res) => {
                         <option value="temporary">Süreli Ziyaretçi</option>
                     </select>
 
-                    <input type="number" name="duration_hours" id="durationInput" placeholder="Geçerlilik (Saat)" style="display:none;" value="24">
+                    <input type="number" step="any" name="duration_minutes" id="durationInput" placeholder="Geçerlilik (Dakika)" style="display:none;" value="2">
 
                     <button type="submit">Şifreyi Kaydet</button>
                 </form>
@@ -468,19 +465,34 @@ app.get('/', (req, res) => {
                     el.innerHTML = '<tr class="empty-row"><td colspan="4">Henüz kayıtlı şifre yok</td></tr>';
                     return;
                 }
-                el.innerHTML = passwords.map(p => \`
-                    <tr>
-                        <td><code class="code-pill">\${p.code}</code></td>
-                        <td><span class="badge badge-role">\${p.role}</span></td>
-                        <td>\${p.type === 'temporary' ? '⏳ Süreli' : 'Sürekli'}</td>
-                        <td>
-                            <form action="/api/passwords/delete" method="POST" style="margin:0;">
-                                <input type="hidden" name="id" value="\${p.id}">
-                                <button type="submit" class="delete-btn">Sil</button>
-                            </form>
-                        </td>
-                    </tr>
-                \`).join('');
+                
+                const nowSec = Math.floor(Date.now() / 1000);
+
+                el.innerHTML = passwords.map(p => {
+                    let tipEtiketi = 'Sürekli';
+
+                    if (p.type === 'temporary') {
+                        if (nowSec > p.valid_until) {
+                            tipEtiketi = '<span style="color: var(--bad); font-weight: bold;">⛔ Süresi Doldu</span>';
+                        } else {
+                            tipEtiketi = '⏳ Süreli';
+                        }
+                    }
+
+                    return \`
+                        <tr>
+                            <td><code class="code-pill">\${p.code}</code></td>
+                            <td><span class="badge badge-role">\${p.role}</span></td>
+                            <td>\${tipEtiketi}</td>
+                            <td>
+                                <form action="/api/passwords/delete" method="POST" style="margin:0;">
+                                    <input type="hidden" name="id" value="\${p.id}">
+                                    <button type="submit" class="delete-btn">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    \`;
+                }).join('');
             }
 
             function renderLogs(logs) {
@@ -502,8 +514,6 @@ app.get('/', (req, res) => {
                 }).join('');
             }
 
-            // Şifreler ve loglar birbirinden bağımsız yüklenir:
-            // biri hata verse bile diğer panel çalışmaya devam eder.
             async function loadData() {
                 try {
                     const res = await fetch('/api/dashboard-data');
