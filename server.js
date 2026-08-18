@@ -33,7 +33,7 @@ const db = new sqlite3.Database('./database.db', (err) => {
     } else {
         console.log('SQLite Veritabanına bağlandı.');
 
-        // Log Tablosu
+        // Log Tablosu (sifre)
         db.run(`CREATE TABLE IF NOT EXISTS logs (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             entered_code TEXT,
@@ -69,7 +69,7 @@ function notifyClients() {
     sseClients.forEach(client => client.res.write('data: update\n\n'));
 }
 
-// --- GİRİŞ & ÇIKIŞ İŞLEMLERİ ---
+// --- GİRİŞ & ÇIKIŞ İŞLEMLERİ --- buradayımmmmmmmmmmmmmmmmmmmmmm
 
 // Giriş Sayfası
 app.get('/login', (req, res) => {
@@ -1120,5 +1120,3 @@ app.listen(PORT, '0.0.0.0', () => {
     console.log(`Sunucu aktif: http://localhost:${PORT}`);
 });
 
-
-let doorUnlockTriggered = false;
