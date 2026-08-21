@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap - Kapı Kontrol Paneli</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #f7edf2 35%, #eee8f8 70%, #fcecf4 100%);
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --lilac-primary: #8b6db0;
+            --lilac-deep: #6f4e97;
+            --powder-pink: #f7d6e0;
+            --ink: #383042;
+            --ink-muted: #796e85;
+            --bad: #d9536f;
+            --bad-bg: #ffeef2;
+            --border-color: #ebdff0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: var(--bg-gradient);
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 34px;
+            max-width: 380px;
+            width: 100%;
+            box-shadow: 0 16px 40px rgba(139, 109, 176, 0.12);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .brand-mark {
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f7d6e0 0%, #d8c3e8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-mark svg {
+            fill: var(--lilac-deep);
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 0 6px;
+            color: var(--lilac-deep);
+        }
+
+        p.subtext {
+            margin: 0 0 20px;
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        .error-msg {
+            display: none;
+            color: var(--bad);
+            background: var(--bad-bg);
+            border: 1px solid rgba(217, 83, 111, 0.25);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 14px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--ink-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            background: #fbf9fc;
+            border: 1.5px solid var(--border-color);
+            color: var(--ink);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: var(--lilac-primary);
+            box-shadow: 0 0 0 4px rgba(139, 109, 176, 0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 10px;
+            border: none;
+            background: linear-gradient(135deg, #a684cf 0%, var(--lilac-deep) 100%);
+            color: #ffffff;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14.5px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(139, 109, 176, 0.25);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-card">
+        <div class="brand-mark">
+            <svg width="24" height="24" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M9.4 12h5.2l-1.5 8.4a.9.9 0 0 1-.9.75h-0.4a.9.9 0 0 1-.9-.75L9.4 12z" />
+            </svg>
+        </div>
+        <h1>Kullanıcı Girişi</h1>
+        <p class="subtext">Kapı yönetim paneline erişmek için oturum açın.</p>
+        <div id="errorBox" class="error-msg">Kullanıcı adı veya şifre hatalı!</div>
+
+        <form action="/login" method="POST">
+            <div class="input-group">
+                <label for="username">Kullanıcı Adı</label>
+                <input type="text" id="username" name="username" placeholder="örn: ahmet" required autofocus>
+            </div>
+            <div class="input-group">
+                <label for="password">Şifre</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" required>
+            </div>
+            <button type="submit">Giriş Yap</button>
+        </form>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('error')) {
+            document.getElementById('errorBox').style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>
