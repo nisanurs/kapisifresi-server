@@ -4,341 +4,362 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kapı Kontrol Paneli</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
-        rel="stylesheet">
+    <title>Kontrol Paneli - Akıllı Kilit Sistemi</title>
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
     <style>
         :root {
-            --bg-gradient: linear-gradient(135deg, #faf7fb 0%, #f5eef7 40%, #fbeff4 100%);
-            --sage-card: #ffffff;
-            --border-vein: #eee4f2;
-            --lilac-primary: #8e6bb3;
-            --lilac-deep: #68488f;
-            --lilac-soft: #f3ecf9;
-            --powder-pink: #fbeaf0;
-            --powder-dark: #b86482;
-            --ink: #322b3b;
-            --ink-muted: #7b7188;
-            --ok: #2d8a63;
-            --ok-bg: #eaf6f0;
-            --bad: #cf4f6a;
-            --bad-bg: #fdf0f3;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --danger: #ef4444;
+            --danger-hover: #dc2626;
+            --success: #10b981;
+            --success-hover: #059669;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --input-bg: #0f172a;
         }
 
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
         }
 
         body {
-            margin: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: var(--ink);
-            padding: 28px 20px 60px;
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-        }
-
-        .topbar {
-            max-width: 1200px;
-            margin: 0 auto 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .brand-mark {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #f7d6e0 0%, #d8c3e8 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 14px rgba(216, 195, 232, 0.5);
-        }
-
-        .brand-mark svg {
-            fill: var(--lilac-deep);
-        }
-
-        .brand h1 {
-            font-size: 20px;
-            font-weight: 700;
-            margin: 0;
-            color: var(--lilac-deep);
-        }
-
-        .brand p {
-            margin: 2px 0 0;
-            font-size: 12px;
-            color: var(--ink-muted);
-        }
-
-        .top-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .unlock-btn {
-            background: linear-gradient(135deg, #a684cf 0%, var(--lilac-deep) 100%);
-            color: #ffffff;
-            border: none;
-            border-radius: 12px;
-            padding: 10px 18px;
-            font-size: 13.5px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.15s ease, filter 0.15s ease;
-        }
-
-        .unlock-btn:hover {
-            filter: brightness(1.05);
-        }
-
-        .status-strip {
-            display: flex;
-            gap: 8px;
-            background: #ffffff;
-            border: 1px solid var(--border-vein);
-            border-radius: 20px;
-            padding: 8px 14px;
-            align-items: center;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--lilac-deep);
-        }
-
-        .user-tag {
-            background: var(--lilac-soft);
-            color: var(--lilac-deep);
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-weight: 700;
-        }
-
-        .logout-btn {
-            background: var(--powder-pink);
-            color: var(--powder-dark);
-            border: 1px solid rgba(184, 100, 130, 0.2);
-            border-radius: 20px;
-            padding: 8px 16px;
-            font-size: 12px;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .logout-btn:hover {
-            background: #f6dbe5;
+            background: var(--bg);
+            color: var(--text);
+            padding: 24px;
+            min-height: 100vh;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 420px 1fr;
-            gap: 20px;
-            align-items: start;
+            grid-template-columns: 360px 1fr;
+            gap: 24px;
         }
 
-        @media (max-width: 960px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
+        .header {
+            grid-column: 1 / -1;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 16px 24px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-badge {
+            width: 42px;
+            height: 42px;
+            background: rgba(79, 70, 229, 0.15);
+            border: 1px solid rgba(79, 70, 229, 0.3);
+            color: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .header-info h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .header-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .card {
-            background-color: var(--sage-card);
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 22px;
             border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 10px 30px rgba(139, 109, 176, 0.06), 0 0 0 1px var(--border-vein);
-            position: relative;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            margin-bottom: 24px;
         }
 
-        /* Sekme Başlıkları */
-        .tab-nav {
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tabs {
             display: flex;
             gap: 6px;
-            background: #fbf9fc;
-            padding: 4px;
-            border-radius: 12px;
-            border: 1px solid var(--border-vein);
             margin-bottom: 18px;
+            background: var(--input-bg);
+            padding: 4px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
         }
 
         .tab-btn {
             flex: 1;
-            padding: 8px 12px;
-            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
             background: transparent;
-            color: var(--ink-muted);
+            border: none;
+            padding: 8px 12px;
+            font-size: 13px;
             font-weight: 600;
-            font-size: 12.5px;
-            border-radius: 8px;
+            color: var(--text-muted);
             cursor: pointer;
-            transition: all 0.2s ease;
+            border-radius: 8px;
         }
 
         .tab-btn.active {
-            background: #ffffff;
-            color: var(--lilac-deep);
-            box-shadow: 0 2px 8px rgba(104, 72, 143, 0.12);
+            color: #fff;
+            background: var(--primary);
         }
 
-        .card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 14px;
-            border-bottom: 1px solid var(--border-vein);
-            margin-bottom: 18px;
+        .tab-content {
+            display: none;
         }
 
-        .card h2 {
-            margin: 0;
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--lilac-deep);
+        .tab-content.active {
+            display: block;
         }
 
         .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
-        label.field-label {
-            font-size: 11.5px;
-            color: var(--ink-muted);
-            font-weight: 600;
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: -4px;
+            margin-bottom: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
         }
 
         input,
         select {
+            width: 100%;
             padding: 10px 14px;
-            background: #fbf9fc;
-            border: 1.5px solid var(--border-vein);
-            color: var(--ink);
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 13.5px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 13px;
+            outline: none;
         }
 
         input:focus,
         select:focus {
-            outline: none;
-            border-color: var(--lilac-primary);
-            background: #ffffff;
+            border-color: var(--primary);
         }
 
-        button.save-btn {
-            padding: 11px 16px;
+        .eye-btn {
+            position: absolute;
+            right: 12px;
+            background: none;
             border: none;
-            background: linear-gradient(135deg, #a684cf 0%, var(--lilac-deep) 100%);
-            color: #ffffff;
-            border-radius: 10px;
-            font-weight: 600;
+            color: var(--text-muted);
             cursor: pointer;
+            font-size: 16px;
         }
 
-        button.delete-btn {
-            background: transparent;
-            color: var(--bad);
-            border: 1px solid rgba(207, 79, 106, 0.25);
-            padding: 4px 10px;
-            font-size: 11.5px;
-            cursor: pointer;
-            border-radius: 6px;
+        .btn {
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
             font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-success:hover {
+            background: var(--success-hover);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-hover);
+        }
+
+        .btn-sm {
+            width: auto;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .alert-box {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 14px;
+            display: none;
+        }
+
+        .alert-err {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .alert-succ {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 4px;
+            font-size: 13px;
         }
 
         th,
         td {
+            padding: 10px 12px;
             text-align: left;
-            padding: 11px 10px;
-            border-bottom: 1px solid var(--border-vein);
-            font-size: 13px;
+            border-bottom: 1px solid var(--border);
         }
 
         th {
-            color: var(--ink-muted);
+            color: var(--text-muted);
             font-weight: 600;
-            text-transform: uppercase;
             font-size: 11px;
+            text-transform: uppercase;
+            background: rgba(15, 23, 42, 0.5);
         }
 
         .badge {
-            padding: 3px 9px;
-            border-radius: 12px;
-            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 6px;
             font-size: 11px;
-            display: inline-block;
+            font-weight: 600;
         }
 
         .badge-success {
-            background: var(--ok-bg);
-            color: var(--ok);
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
         }
 
-        .badge-danger {
-            background: var(--bad-bg);
-            color: var(--bad);
+        .badge-fail {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
         }
 
-        .badge-role {
-            background: var(--lilac-soft);
-            color: var(--lilac-deep);
+        .badge-type {
+            background: rgba(79, 70, 229, 0.15);
+            color: #818cf8;
         }
 
-        code.code-pill {
-            background: #fbf9fc;
-            border: 1px solid var(--border-vein);
-            padding: 2px 7px;
-            border-radius: 6px;
-            font-family: 'JetBrains Mono', monospace;
+        /* Popover Hover */
+        .user-hover {
+            position: relative;
+            cursor: pointer;
+            color: #38bdf8;
             font-weight: 600;
-            color: var(--lilac-deep);
         }
 
-        .pagination-wrapper {
+        .popover-box {
+            display: none;
+            position: absolute;
+            left: 0;
+            top: 100%;
+            z-index: 50;
+            background: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            min-width: 200px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7);
+        }
+
+        .user-hover:hover .popover-box {
+            display: block;
+        }
+
+        .popover-item {
+            font-size: 11px;
+            padding: 4px 0;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .popover-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Sayfalama (Pagination) */
+        .pagination {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            margin-top: 16px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border-vein);
+            align-items: center;
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
         }
 
         .page-btn {
-            background: var(--lilac-soft);
-            border: 1px solid var(--border-vein);
-            color: var(--lilac-deep);
-            padding: 6px 14px;
-            border-radius: 8px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 5px 12px;
+            border-radius: 6px;
             font-size: 12px;
-            font-weight: 600;
             cursor: pointer;
         }
 
@@ -346,548 +367,380 @@
             opacity: 0.4;
             cursor: not-allowed;
         }
-
-        .alert-box {
-            padding: 9px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            display: none;
-        }
-
-        .alert-error {
-            background: var(--bad-bg);
-            color: var(--bad);
-            border: 1px solid rgba(207, 79, 106, 0.3);
-        }
-
-        .alert-success {
-            background: var(--ok-bg);
-            color: var(--ok);
-            border: 1px solid rgba(45, 138, 99, 0.3);
-        }
-
-        .user-row {
-            position: relative;
-            cursor: pointer;
-            transition: background 0.15s ease;
-        }
-
-        .user-row:hover {
-            background: #fcf8fd;
-        }
-
-        .user-passwords-popover {
-            position: absolute;
-            left: 100%;
-            top: 50%;
-            transform: translateY(-50%) translateX(12px);
-            width: 260px;
-            background: #ffffff;
-            border-radius: 14px;
-            box-shadow: 0 12px 32px rgba(104, 72, 143, 0.2), 0 0 0 1px var(--border-vein);
-            padding: 14px;
-            z-index: 100;
-            display: none;
-            pointer-events: auto;
-        }
-
-        .user-passwords-popover::before {
-            content: "";
-            position: absolute;
-            left: -6px;
-            top: 50%;
-            transform: translateY(-50%) rotate(45deg);
-            width: 12px;
-            height: 12px;
-            background: #ffffff;
-            border-left: 1px solid var(--border-vein);
-            border-bottom: 1px solid var(--border-vein);
-        }
-
-        .popover-header {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--lilac-deep);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--border-vein);
-            padding-bottom: 6px;
-        }
-
-        .popover-list {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            max-height: 180px;
-            overflow-y: auto;
-        }
-
-        .popover-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #fbf9fc;
-            padding: 6px 8px;
-            border-radius: 8px;
-            font-size: 11.5px;
-            border: 1px solid var(--border-vein);
-        }
     </style>
 </head>
 
 <body>
-    <div class="topbar">
-        <div class="brand">
-            <div class="brand-mark">
-                <svg width="22" height="22" viewBox="0 0 24 24">
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M9.4 12h5.2l-1.5 8.4a.9.9 0 0 1-.9.75h-0.4a.9.9 0 0 1-.9-.75L9.4 12z" />
-                </svg>
-            </div>
-            <div>
-                <h1>Kapı Kontrol Paneli</h1>
-                <p>Oturum: <span id="currentUserDisplay" class="user-tag">-</span> (Prefiks: <b
-                        id="userPrefixDisplay">-</b>)</p>
-            </div>
-        </div>
-        <div class="top-actions">
-            <button class="unlock-btn" onclick="openDoorRemote()">🚪 Kapıyı Aç</button>
-            <div class="status-strip">CANLI SSE AKTİF</div>
-            <a href="/logout" class="logout-btn">Çıkış Yap</a>
-        </div>
-    </div>
 
     <div class="container">
-        <!-- Sol Ana Kart (Sekmeli Yapı) -->
-        <div class="card">
-            <!-- Yönetici Sekme Başlıkları (Standart kullanıcıda gizlenir) -->
-            <div class="tab-nav" id="adminTabNav" style="display: none;">
-                <button class="tab-btn active" id="tabBtnPassword" onclick="switchTab('password')">🔑 Şifre
-                    Oluştur</button>
-                <button class="tab-btn" id="tabBtnUsers" onclick="switchTab('users')">👥 Kullanıcı Yönetimi</button>
+
+        <header class="header">
+            <div class="header-left">
+                <div class="brand-badge"><iconify-icon icon="lucide:shield-check"></iconify-icon></div>
+                <div class="header-info">
+                    <h2>Akıllı Kilit Yönetim Paneli</h2>
+                    <p>Kullanıcı: <b id="userDisplay" style="color:#fff;">...</b> | Yetki: <span id="userRole"
+                            class="badge badge-type">...</span></p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-sm btn-success" onclick="openDoorRemote()">
+                    <iconify-icon icon="lucide:zap"></iconify-icon> Kapıyı Aç
+                </button>
+                <a href="/settings" class="btn btn-sm" style="background:#334155;">
+                    <iconify-icon icon="lucide:settings"></iconify-icon> Ayarlar
+                </a>
+                <a href="/logout" class="btn btn-sm btn-danger">
+                    <iconify-icon icon="lucide:log-out"></iconify-icon> Çıkış
+                </a>
+            </div>
+        </header>
+
+        <!-- SOL BLOK: ŞİFRE / KULLANICI YÖNETİMİ -->
+        <aside>
+            <div class="card">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab('tab-password', this)">
+                        <iconify-icon icon="lucide:key-round"></iconify-icon> Şifre Ekle
+                    </button>
+                    <button class="tab-btn" id="adminTabBtn" style="display:none;"
+                        onclick="switchTab('tab-user', this)">
+                        <iconify-icon icon="lucide:user-plus"></iconify-icon> Kullanıcı Ekle
+                    </button>
+                </div>
+
+                <div id="alertBox" class="alert-box"></div>
+
+                <!-- Şifre Ekle -->
+                <div id="tab-password" class="tab-content active">
+                    <form action="/api/passwords/add" method="POST">
+                        <div class="form-group">
+                            <label>4 Haneli Kapı Şifresi</label>
+                            <input type="text" name="code" id="doorCodeInput" maxlength="4" placeholder="Örn: 1234"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label>Şifre Tipi</label>
+                            <select name="type" id="passType" onchange="toggleDuration()">
+                                <option value="permanent">Kalıcı (Süresiz)</option>
+                                <option value="temporary">Süreli (Geçici)</option>
+                                <option value="one_time">Tek Kullanımlık (OTP)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="durationGroup" style="display:none;">
+                            <label>Geçerlilik Süresi (Dakika)</label>
+                            <input type="number" name="duration_minutes" placeholder="60">
+                        </div>
+                        <button type="submit" class="btn">
+                            <iconify-icon icon="lucide:save"></iconify-icon> Şifreyi Kaydet
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Kullanıcı Ekle (Admin) -->
+                <div id="tab-user" class="tab-content">
+                    <form id="addUserForm">
+                        <div class="form-group">
+                            <label>Kullanıcı Adı</label>
+                            <input type="text" id="newUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Giriş Şifresi</label>
+                            <div class="input-wrapper">
+                                <input type="password" id="newUserPass" required>
+                                <button type="button" class="eye-btn" onclick="togglePass('newUserPass', this)">
+                                    <iconify-icon icon="lucide:eye"></iconify-icon>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Görünen İsim</label>
+                            <input type="text" id="newDisplayName" placeholder="Ahmet Yılmaz">
+                        </div>
+                        <div class="form-group">
+                            <label>Şifre Prefiksi (1-9 Tek Rakam)</label>
+                            <input type="text" id="newPrefix" maxlength="1" pattern="[1-9]" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Rol</label>
+                            <select id="newRole">
+                                <option value="user">Standart Kullanıcı</option>
+                                <option value="admin">Yönetici (Admin)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">
+                            <iconify-icon icon="lucide:user-check"></iconify-icon> Kullanıcıyı Kaydet
+                        </button>
+                    </form>
+                </div>
             </div>
 
-            <!-- Sekme 1: Şifre Oluşturma & Şifre Listesi -->
-            <div id="passwordTabContent">
-                <div class="card-header" id="passwordHeader">
-                    <h2>Şifre Oluştur</h2>
+            <!-- KULLANICI / ŞİFRE BİLGİ LİSTESİ (POPOVER'LI) -->
+            <div class="card" id="usersListCard" style="display:none;">
+                <div class="card-title">
+                    <span><iconify-icon icon="lucide:users" style="color:var(--primary);"></iconify-icon> Sistem
+                        Kullanıcıları</span>
                 </div>
-                <form action="/api/passwords/add" method="POST" class="form-group">
-                    <label class="field-label" for="typeSelect">Tip</label>
-                    <select name="type" id="typeSelect" onchange="toggleDuration()">
-                        <option value="permanent" selected>Kalıcı Şifre</option>
-                        <option value="temporary">Süreli Ziyaretçi</option>
-                        <option value="one_time">Tek Kullanımlık (1 Kez)</option>
-                    </select>
-
-                    <input type="number" step="any" name="duration_minutes" id="durationInput"
-                        placeholder="Geçerlilik (Dakika)" style="display:none;" value="2">
-
-                    <label class="field-label" for="roleSelect">Rol</label>
-                    <select id="roleSelect" name="role">
-                        <option value="user" selected>Kullanıcı / Sakin</option>
-                        <option value="guest">Ziyaretçi</option>
-                        <option value="cleaner">Hizmet / Temizlik</option>
-                    </select>
-
-                    <label class="field-label" for="codeInput">Şifre (4 Haneli)</label>
-                    <input id="codeInput" type="text" name="code" placeholder="Örn: 3421" maxlength="4" minlength="4"
-                        inputmode="numeric" pattern="[0-9]{4}" oninput="enforcePrefix(this)" required>
-
-                    <button type="submit" class="save-btn">Şifreyi Kaydet</button>
-                </form>
-
                 <table>
                     <thead>
                         <tr>
-                            <th>Kod</th>
-                            <th>Rol</th>
-                            <th>Tip</th>
-                            <th>İşlem</th>
-                        </tr>
-                    </thead>
-                    <tbody id="passwordList"></tbody>
-                </table>
-            </div>
-
-            <!-- Sekme 2: Admin Kullanıcı Yönetimi -->
-            <div id="usersTabContent" style="display: none;">
-                <div class="card-header">
-                    <h2>Yeni Kullanıcı Ekle</h2>
-                </div>
-
-                <div id="adminUserAlert" class="alert-box"></div>
-
-                <form id="addUserForm" class="form-group">
-                    <label class="field-label" for="newDisplayName">Ad Soyad</label>
-                    <input type="text" id="newDisplayName" name="display_name" placeholder="Örn: Mehmet Yılmaz"
-                        required>
-
-                    <label class="field-label" for="newUsername">Kullanıcı Adı</label>
-                    <input type="text" id="newUsername" name="username" placeholder="örn: mehmet" required>
-
-                    <label class="field-label" for="newPassword">Giriş Şifresi</label>
-                    <input type="password" id="newPassword" name="password" placeholder="••••••" required>
-
-                    <label class="field-label" for="newUserRole">Sistem Rolü / Yetkisi</label>
-                    <select id="newUserRole" name="role">
-                        <option value="user" selected>Standart Kullanıcı</option>
-                        <option value="admin">Yönetici (Admin Yetkili)</option>
-                    </select>
-
-                    <label class="field-label" for="newPrefix">Şifre Prefiksi (1-9 arası tek rakam)</label>
-                    <input type="text" id="newPrefix" name="prefix" maxlength="1" pattern="[1-9]" placeholder="Örn: 2"
-                        required>
-
-                    <button type="submit" class="save-btn"
-                        style="background: linear-gradient(135deg, #8e6bb3 0%, #68488f 100%);">Kullanıcıyı
-                        Kaydet</button>
-                </form>
-
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Kullanıcı</th>
-                            <th>Rol</th>
+                            <th>İsim</th>
                             <th>Prefiks</th>
-                            <th>İşlem</th>
+                            <th style="text-align:right;">İşlem</th>
                         </tr>
                     </thead>
-                    <tbody id="userListTable"></tbody>
+                    <tbody id="userTableBody"></tbody>
                 </table>
             </div>
-        </div>
 
-        <!-- Sağ Kart: Giriş Kayıtları -->
-        <div class="card">
-            <div class="card-header">
-                <h2>Giriş Kayıtları</h2>
+            <!-- STANDART KULLANICI İÇİN KENDİ ŞİFRELERİ -->
+            <div class="card" id="myPasswordsCard">
+                <div class="card-title">
+                    <span><iconify-icon icon="lucide:key" style="color:var(--primary);"></iconify-icon> Tanımlı
+                        Şifrelerim</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Şifre</th>
+                            <th>Tip</th>
+                            <th style="text-align:right;">Sil</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myPasswordTableBody"></tbody>
+                </table>
             </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Zaman</th>
-                        <th>Kullanıcı / Sahip</th>
-                        <th>Rol</th>
-                        <th>Durum</th>
-                        <th>Kaynak</th>
-                    </tr>
-                </thead>
-                <tbody id="logList"></tbody>
-            </table>
+        </aside>
 
-            <div class="pagination-wrapper">
-                <button id="prevBtn" class="page-btn" onclick="changePage(-1)">‹ Önceki</button>
-                <span id="pageInfo" style="font-size:12.5px; color:var(--ink-muted); font-weight:600;">Sayfa 1 /
-                    1</span>
-                <button id="nextBtn" class="page-btn" onclick="changePage(1)">Sonraki ›</button>
+        <!-- SAĞ BLOK: KAPIDAN GİRİLEN HAREKETLER (SAYFALAMALI) -->
+        <main>
+            <div class="card">
+                <div class="card-title">
+                    <span style="display:flex; align-items:center; gap:6px;">
+                        <iconify-icon icon="lucide:activity" style="color:var(--primary);"></iconify-icon> Kapı Geçiş
+                        Hareketleri
+                    </span>
+                    <span id="logCountBadge" style="font-size:12px; color:var(--text-muted);">Toplam: 0</span>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Zaman</th>
+                            <th>Kullanıcı</th>
+                            <th>Girilen Kod</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logTableBody"></tbody>
+                </table>
+
+                <!-- SAYFALAMA KONTROLLERİ -->
+                <div class="pagination">
+                    <button class="page-btn" id="prevPageBtn" onclick="changePage(-1)">← Önceki</button>
+                    <span id="pageInfo" style="font-size:12px; color:var(--text-muted);">Sayfa 1 / 1</span>
+                    <button class="page-btn" id="nextPageBtn" onclick="changePage(1)">Sonraki →</button>
+                </div>
             </div>
-        </div>
+        </main>
+
     </div>
 
     <script>
-        let myPrefix = "";
-        let currentPasswords = [];
+        let currentUser = null;
         let allLogs = [];
         let currentPage = 1;
-        const logsPerPage = 10;
+        const logsPerPage = 8;
 
-        function switchTab(tab) {
-            const passContent = document.getElementById('passwordTabContent');
-            const usersContent = document.getElementById('usersTabContent');
-            const btnPass = document.getElementById('tabBtnPassword');
-            const btnUsers = document.getElementById('tabBtnUsers');
-            const passHeader = document.getElementById('passwordHeader');
-
-            if (tab === 'password') {
-                passContent.style.display = 'block';
-                usersContent.style.display = 'none';
-                btnPass.classList.add('active');
-                btnUsers.classList.remove('active');
-                if (passHeader) passHeader.style.display = 'none'; // Sekme varken başlık gereksiz
+        function togglePass(id, btn) {
+            const input = document.getElementById(id);
+            const icon = btn.querySelector('iconify-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('icon', 'lucide:eye-off');
             } else {
-                passContent.style.display = 'none';
-                usersContent.style.display = 'block';
-                btnPass.classList.remove('active');
-                btnUsers.classList.add('active');
-                loadAdminUsers();
+                input.type = 'password';
+                icon.setAttribute('icon', 'lucide:eye');
             }
         }
 
-        function showUserPopover(userId) {
-            const pop = document.getElementById(`popover-${userId}`);
-            if (pop) pop.style.display = 'block';
-        }
-
-        function hideUserPopover(userId) {
-            const pop = document.getElementById(`popover-${userId}`);
-            if (pop) pop.style.display = 'none';
-        }
-
-        function enforcePrefix(input) {
-            let val = input.value.replace(/[^0-9]/g, '');
-            if (!val.startsWith(myPrefix)) {
-                val = myPrefix + val.replace(new RegExp('^' + myPrefix), '');
-            }
-            input.value = val.slice(0, 4);
-        }
-
-        function generateUniqueCode() {
-            let code = myPrefix;
-            for (let i = 0; i < 3; i++) {
-                code += Math.floor(Math.random() * 10);
-            }
-            return code;
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
         }
 
         function toggleDuration() {
-            const type = document.getElementById('typeSelect').value;
-            const durationInput = document.getElementById('durationInput');
-            const codeInput = document.getElementById('codeInput');
+            const type = document.getElementById('passType').value;
+            document.getElementById('durationGroup').style.display = (type === 'temporary') ? 'block' : 'none';
+        }
 
-            if (type === 'temporary') {
-                durationInput.style.display = 'block';
-                codeInput.value = generateUniqueCode();
-            } else if (type === 'one_time') {
-                durationInput.style.display = 'none';
-                codeInput.value = generateUniqueCode();
+        function showAlert(msg, isError = false) {
+            const box = document.getElementById('alertBox');
+            box.textContent = msg;
+            box.className = 'alert-box ' + (isError ? 'alert-err' : 'alert-succ');
+            box.style.display = 'block';
+            setTimeout(() => box.style.display = 'none', 4000);
+        }
+
+        async function loadDashboard() {
+            const res = await fetch('/api/dashboard-data');
+            const data = await res.json();
+            currentUser = data.user;
+            allLogs = data.logs || [];
+
+            document.getElementById('userDisplay').textContent = currentUser.display_name;
+            document.getElementById('userRole').textContent = currentUser.role.toUpperCase();
+
+            if (currentUser.role === 'admin') {
+                document.getElementById('adminTabBtn').style.display = 'flex';
+                document.getElementById('usersListCard').style.display = 'block';
+                document.getElementById('myPasswordsCard').style.display = 'none';
+                loadAdminUsers(data.passwords);
             } else {
-                durationInput.style.display = 'none';
-                codeInput.value = myPrefix;
-            }
-        }
-
-        async function openDoorRemote() {
-            try {
-                const res = await fetch('/api/door/open', { method: 'POST' });
-                if (!res.ok) throw new Error('Kapı açılamadı');
-                alert('Kapı açma emri gönderildi!');
-            } catch (e) {
-                alert('Hata: ' + e.message);
-            }
-        }
-
-        function renderPasswords(passwords) {
-            const el = document.getElementById('passwordList');
-            if (!passwords || passwords.length === 0) {
-                el.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--ink-muted);">Tanımlı şifreniz yok</td></tr>';
-                return;
+                document.getElementById('usersListCard').style.display = 'none';
+                document.getElementById('myPasswordsCard').style.display = 'block';
+                renderMyPasswords(data.passwords);
             }
 
-            const myPasswords = passwords.filter(p => p.code && p.code.startsWith(myPrefix));
-
-            if (myPasswords.length === 0) {
-                el.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--ink-muted);">Tanımlı şifreniz yok</td></tr>';
-                return;
+            const codeInput = document.getElementById('doorCodeInput');
+            if (!codeInput.value.startsWith(currentUser.prefix)) {
+                codeInput.value = currentUser.prefix;
             }
 
-            const nowSec = Math.floor(Date.now() / 1000);
-
-            el.innerHTML = myPasswords.map(p => {
-                let tip = 'Sürekli';
-                if (p.type === 'temporary') {
-                    tip = (nowSec > p.valid_until) ? '<span style="color:var(--bad);font-weight:bold;">Doldu</span>' : 'Süreli';
-                } else if (p.type === 'one_time') {
-                    tip = 'Tek Kullanımlık';
-                }
-
-                return `
-                    <tr>
-                        <td><code class="code-pill">${p.code}</code></td>
-                        <td><span class="badge badge-role">${p.role}</span></td>
-                        <td>${tip}</td>
-                        <td>
-                            <form action="/api/passwords/delete" method="POST" style="margin:0;">
-                                <input type="hidden" name="id" value="${p.id}">
-                                <button type="submit" class="delete-btn">Sil</button>
-                            </form>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function renderLogs() {
-            const el = document.getElementById('logList');
-            if (!allLogs || allLogs.length === 0) {
-                el.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--ink-muted);">Giriş kaydı yok</td></tr>';
-                return;
-            }
-
-            const totalPages = Math.ceil(allLogs.length / logsPerPage) || 1;
-            const start = (currentPage - 1) * logsPerPage;
-            const pagedLogs = allLogs.slice(start, start + logsPerPage);
-
-            el.innerHTML = pagedLogs.map(l => {
-                const statusClass = l.access_granted ? 'badge-success' : 'badge-danger';
-                return `
-                    <tr>
-                        <td>${l.timestamp}</td>
-                        <td><b>${l.owner_name || 'Bilinmiyor'}</b></td>
-                        <td><span class="badge badge-role">${l.role || '-'}</span></td>
-                        <td><span class="badge ${statusClass}">${l.access_granted ? 'AÇILDI' : 'REDDEDİLDİ'}</span></td>
-                        <td>${l.source}</td>
-                    </tr>
-                `;
-            }).join('');
-
-            document.getElementById('pageInfo').innerText = `Sayfa ${currentPage} / ${totalPages}`;
-            document.getElementById('prevBtn').disabled = (currentPage === 1);
-            document.getElementById('nextBtn').disabled = (currentPage === totalPages);
-        }
-
-        function changePage(dir) {
-            currentPage += dir;
             renderLogs();
         }
 
-        async function loadAdminUsers() {
-            try {
-                const res = await fetch('/api/admin/users');
-                if (!res.ok) return;
-                const data = await res.json();
-
-                const el = document.getElementById('userListTable');
-                const nowSec = Math.floor(Date.now() / 1000);
-
-                el.innerHTML = data.users.map(u => {
-                    const roleBadge = u.role === 'admin'
-                        ? '<span class="badge" style="background:#eaf6f0; color:#2d8a63;">Yönetici</span>'
-                        : '<span class="badge" style="background:#f3ecf9; color:#68488f;">Kullanıcı</span>';
-
-                    const deleteBtn = `<form action="/api/admin/users/delete" method="POST" style="margin:0;">
-                                         <input type="hidden" name="id" value="${u.id}">
-                                         <button type="submit" class="delete-btn">Sil</button>
-                                       </form>`;
-
-                    const uPass = currentPasswords.filter(p => {
-                        return (p.user_id && Number(p.user_id) === Number(u.id)) || (p.code && p.code.startsWith(String(u.prefix)));
-                    });
-
-                    let passListHtml = '<div style="color:var(--ink-muted);font-size:11px;padding:6px 0;">Kayıtlı şifre yok</div>';
-                    if (uPass.length > 0) {
-                        passListHtml = uPass.map(p => {
-                            let tip = 'Sürekli';
-                            if (p.type === 'temporary') tip = (nowSec > p.valid_until) ? 'Doldu' : 'Süreli';
-                            else if (p.type === 'one_time') tip = '1 Kez';
-
-                            return `
-                                <div class="popover-item">
-                                    <code class="code-pill">${p.code}</code>
-                                    <span style="font-size:10.5px;color:var(--ink-muted);">${p.role} (${tip})</span>
-                                    <form action="/api/passwords/delete" method="POST" style="margin:0;">
-                                        <input type="hidden" name="id" value="${p.id}">
-                                        <button type="submit" class="delete-btn" style="padding:2px 6px;font-size:10px;">Sil</button>
-                                    </form>
-                                </div>
-                            `;
-                        }).join('');
-                    }
-
-                    return `
-                        <tr class="user-row" onmouseenter="showUserPopover(${u.id})" onmouseleave="hideUserPopover(${u.id})">
-                            <td>
-                                <b>${u.display_name}</b> 🔑<br>
-                                <small style="color:var(--ink-muted);">@${u.username}</small>
-
-                                <div class="user-passwords-popover" id="popover-${u.id}">
-                                    <div class="popover-header">
-                                        <span>🔑 ${u.display_name}</span>
-                                        <code class="code-pill">${u.prefix}XXX</code>
-                                    </div>
-                                    <div class="popover-list">
-                                        ${passListHtml}
-                                    </div>
-                                </div>
-                            </td>
-                            <td>${roleBadge}</td>
-                            <td><code class="code-pill">${u.prefix}XXX</code></td>
-                            <td>${deleteBtn}</td>
-                        </tr>
-                    `;
-                }).join('');
-            } catch (e) {
-                console.error('Kullanıcı listesi alınamadı:', e);
-            }
+        // Kullanıcının Kendi Şifreleri
+        function renderMyPasswords(passwords) {
+            const tbody = document.getElementById('myPasswordTableBody');
+            tbody.innerHTML = passwords.length === 0
+                ? `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">Aktif şifreniz yok.</td></tr>`
+                : passwords.map(p => `
+          <tr>
+            <td><b>${p.code}</b></td>
+            <td><span class="badge badge-type">${p.type}</span></td>
+            <td style="text-align:right;">
+              <form action="/api/passwords/delete" method="POST" style="display:inline;">
+                <input type="hidden" name="id" value="${p.id}">
+                <button class="btn btn-sm btn-danger" style="padding:2px 6px;">Sil</button>
+              </form>
+            </td>
+          </tr>
+        `).join('');
         }
 
-        document.getElementById('addUserForm').addEventListener('submit', async function (e) {
+        // Admin: Kullanıcı Listesi ve Üzerine Gelince Şifreleri Gösteren Popover
+        async function loadAdminUsers(allPasswords) {
+            const res = await fetch('/api/admin/users');
+            const data = await res.json();
+            const uBody = document.getElementById('userTableBody');
+
+            uBody.innerHTML = data.users.map(u => {
+                const uPasses = allPasswords.filter(p => p.user_id === u.id);
+                const passListHtml = uPasses.length > 0
+                    ? uPasses.map(p => `<div class="popover-item">🔑 <b>${p.code}</b> (${p.type})</div>`).join('')
+                    : '<div style="color:var(--text-muted); font-size:10px;">Kayıtlı şifre yok</div>';
+
+                return `
+          <tr>
+            <td>
+              <span class="user-hover">
+                ${u.display_name}
+                <div class="popover-box">
+                  <b style="color:#fff; font-size:12px;">${u.display_name} Şifreleri:</b>
+                  <div style="margin-top:6px;">${passListHtml}</div>
+                </div>
+              </span>
+            </td>
+            <td><span class="badge badge-type">${u.prefix}</span></td>
+            <td style="text-align:right;">
+              ${u.id !== currentUser.id ? `
+                <form action="/api/admin/users/delete" method="POST" style="display:inline;">
+                  <input type="hidden" name="id" value="${u.id}">
+                  <button type="submit" class="btn btn-sm btn-danger" style="padding:2px 6px;"><iconify-icon icon="lucide:trash"></iconify-icon></button>
+                </form>
+              ` : `<span style="font-size:11px; color:var(--text-muted);">Aktif</span>`}
+            </td>
+          </tr>
+        `;
+            }).join('');
+        }
+
+        // Sayfalamalı Log Çizimi
+        function renderLogs() {
+            const lBody = document.getElementById('logTableBody');
+            const totalPages = Math.ceil(allLogs.length / logsPerPage) || 1;
+
+            document.getElementById('logCountBadge').textContent = `Toplam: ${allLogs.length}`;
+            document.getElementById('pageInfo').textContent = `Sayfa ${currentPage} / ${totalPages}`;
+            document.getElementById('prevPageBtn').disabled = (currentPage === 1);
+            document.getElementById('nextPageBtn').disabled = (currentPage === totalPages);
+
+            const startIndex = (currentPage - 1) * logsPerPage;
+            const paginatedLogs = allLogs.slice(startIndex, startIndex + logsPerPage);
+
+            if (paginatedLogs.length === 0) {
+                lBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Henüz kapı hareketi yok.</td></tr>`;
+                return;
+            }
+
+            lBody.innerHTML = paginatedLogs.map(l => `
+        <tr>
+          <td style="color:var(--text-muted); font-size:12px;">${l.timestamp}</td>
+          <td><b>${l.owner_name}</b></td>
+          <td><span class="badge" style="background:#334155; color:#fff;">${l.entered_code}</span></td>
+          <td>
+            <span class="badge ${l.access_granted ? 'badge-success' : 'badge-fail'}">
+              <iconify-icon icon="${l.access_granted ? 'lucide:check-circle' : 'lucide:x-circle'}"></iconify-icon>
+              ${l.access_granted ? 'ONAYLANDI' : 'REDDEDİLDİ'}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+        }
+
+        function changePage(delta) {
+            currentPage += delta;
+            renderLogs();
+        }
+
+        // Kullanıcı Ekle AJAX
+        document.getElementById('addUserForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const alertBox = document.getElementById('adminUserAlert');
-            alertBox.style.display = 'none';
+            const payload = {
+                username: document.getElementById('newUsername').value,
+                password: document.getElementById('newUserPass').value,
+                display_name: document.getElementById('newDisplayName').value,
+                prefix: document.getElementById('newPrefix').value,
+                role: document.getElementById('newRole').value
+            };
 
-            const formData = new URLSearchParams(new FormData(this));
-
-            try {
-                const res = await fetch('/api/admin/users/add', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: formData
-                });
-
-                const data = await res.json();
-
-                if (!res.ok) {
-                    alertBox.className = 'alert-box alert-error';
-                    alertBox.innerText = '⚠️ ' + (data.error || 'Kullanıcı eklenemedi.');
-                    alertBox.style.display = 'block';
-                } else {
-                    alertBox.className = 'alert-box alert-success';
-                    alertBox.innerText = '✓ ' + data.message;
-                    alertBox.style.display = 'block';
-                    this.reset();
-                    loadAdminUsers();
-                    setTimeout(() => { alertBox.style.display = 'none'; }, 4000);
-                }
-            } catch (err) {
-                alertBox.className = 'alert-box alert-error';
-                alertBox.innerText = '⚠️ Sunucuyla iletişim hatası!';
-                alertBox.style.display = 'block';
+            const res = await fetch('/api/admin/users/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (res.ok) {
+                showAlert(data.message);
+                e.target.reset();
+                loadDashboard();
+            } else {
+                showAlert(data.error, true);
             }
         });
 
-        async function loadData() {
-            try {
-                const res = await fetch('/api/dashboard-data');
-                if (res.status === 401 || res.redirected) {
-                    window.location.href = '/login';
-                    return;
-                }
-                const data = await res.json();
-
-                myPrefix = data.user.prefix;
-                document.getElementById('currentUserDisplay').innerText = data.user.display_name;
-                document.getElementById('userPrefixDisplay').innerText = data.user.prefix + 'XXX';
-
-                const codeInput = document.getElementById('codeInput');
-                if (!codeInput.value) codeInput.value = myPrefix;
-
-                currentPasswords = data.passwords || [];
-                allLogs = data.logs || [];
-
-                renderPasswords(currentPasswords);
-                renderLogs();
-
-                if (data.user.role === 'admin') {
-                    document.getElementById('adminTabNav').style.display = 'flex';
-                    document.getElementById('passwordHeader').style.display = 'none';
-                } else {
-                    document.getElementById('adminTabNav').style.display = 'none';
-                    document.getElementById('passwordHeader').style.display = 'block';
-                }
-            } catch (e) {
-                console.error('Veri yüklenemedi:', e);
-            }
+        async function openDoorRemote() {
+            await fetch('/api/door/open', { method: 'POST' });
+            showAlert("Kapı açma sinyali ESP32'ye iletildi.");
         }
 
-        loadData();
+        const evtSource = new EventSource('/api/events');
+        evtSource.onmessage = () => loadDashboard();
 
-        const evtSource = new EventSource("/api/events");
-        evtSource.onmessage = () => loadData();
+        loadDashboard();
     </script>
 </body>
 
