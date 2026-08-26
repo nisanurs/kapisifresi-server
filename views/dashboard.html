@@ -325,7 +325,7 @@
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 12px;
-            min-width: 200px;
+            min-width: 220px;
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7);
         }
 
@@ -335,8 +335,11 @@
 
         .popover-item {
             font-size: 11px;
-            padding: 4px 0;
+            padding: 5px 0;
             border-bottom: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .popover-item:last-child {
@@ -416,8 +419,15 @@
                     <form action="/api/passwords/add" method="POST">
                         <div class="form-group">
                             <label>4 Haneli Kapı Şifresi</label>
-                            <input type="text" name="code" id="doorCodeInput" maxlength="4" placeholder="Örn: 1234"
-                                required>
+                            <div style="display: flex; gap: 8px;">
+                                <input type="text" name="code" id="doorCodeInput" maxlength="4" placeholder="Örn: 1234"
+                                    required>
+                                <button type="button" class="btn btn-sm" id="genRandomBtn"
+                                    onclick="generateRandomPass()"
+                                    style="width: auto; white-space: nowrap; background: #0284c7;">
+                                    <iconify-icon icon="lucide:sparkles"></iconify-icon> Rastgele Üret
+                                </button>
+                            </div>
                         </div>
                         <div class="form-group">
                             <label>Şifre Tipi</label>
@@ -503,7 +513,7 @@
                     <thead>
                         <tr>
                             <th>Şifre</th>
-                            <th>Tip</th>
+                            <th>Tip / Durum</th>
                             <th style="text-align:right;">Sil</th>
                         </tr>
                     </thead>
@@ -574,6 +584,44 @@
         function toggleDuration() {
             const type = document.getElementById('passType').value;
             document.getElementById('durationGroup').style.display = (type === 'temporary') ? 'block' : 'none';
+
+            // Tek kullanımlık veya süreli seçildiğinde otomatik prefiksli şifre üret
+            if (type === 'one_time' || type === 'temporary') {
+                generateRandomPass();
+            }
+        }
+
+        // Kullanıcının prefiksi ile başlayan 4 haneli rastgele şifre üretir
+        function generateRandomPass() {
+            if (!currentUser || !currentUser.prefix) {
+                showAlert("Kullanıcı prefiksi yüklenemedi!", true);
+                return;
+            }
+
+            // 100 ile 999 arasında 3 haneli rastgele sayı üret
+            const randomThreeDigits = Math.floor(100 + Math.random() * 900);
+            const generatedCode = `${currentUser.prefix}${randomThreeDigits}`;
+
+            const codeInput = document.getElementById('doorCodeInput');
+            codeInput.value = generatedCode;
+
+            showAlert(`Prefiksinizle (${currentUser.prefix}) başlayan rastgele şifre oluşturuldu: ${generatedCode}`);
+        }
+
+        // Şifrenin tipine ve süresine göre dinamik rozet oluşturan yardımcı fonksiyon
+        function getPasswordBadge(p) {
+            const nowSec = Math.floor(Date.now() / 1000);
+
+            if (p.type === 'temporary') {
+                if (p.valid_until && nowSec > p.valid_until) {
+                    return `<span class="badge badge-fail"><iconify-icon icon="lucide:clock-alert"></iconify-icon> SÜRESİ DOLDU</span>`;
+                }
+                const remainingMin = Math.max(0, Math.ceil((p.valid_until - nowSec) / 60));
+                return `<span class="badge badge-type"><iconify-icon icon="lucide:clock"></iconify-icon> Süreli (${remainingMin} dk kaldı)</span>`;
+            } else if (p.type === 'one_time') {
+                return `<span class="badge" style="background: rgba(234, 179, 8, 0.15); color: #facc15;"><iconify-icon icon="lucide:zap"></iconify-icon> Tek Kullanımlık</span>`;
+            }
+            return `<span class="badge badge-type">Kalıcı</span>`;
         }
 
         function showAlert(msg, isError = false) {
@@ -612,7 +660,7 @@
             renderLogs();
         }
 
-        // Kullanıcının Kendi Şifreleri
+        // Standart Kullanıcının Kendi Şifreleri
         function renderMyPasswords(passwords) {
             const tbody = document.getElementById('myPasswordTableBody');
             tbody.innerHTML = passwords.length === 0
@@ -620,7 +668,7 @@
                 : passwords.map(p => `
           <tr>
             <td><b>${p.code}</b></td>
-            <td><span class="badge badge-type">${p.type}</span></td>
+            <td>${getPasswordBadge(p)}</td>
             <td style="text-align:right;">
               <form action="/api/passwords/delete" method="POST" style="display:inline;">
                 <input type="hidden" name="id" value="${p.id}">
@@ -640,14 +688,14 @@
             uBody.innerHTML = data.users.map(u => {
                 const uPasses = allPasswords.filter(p => p.user_id === u.id);
                 const passListHtml = uPasses.length > 0
-                    ? uPasses.map(p => `<div class="popover-item">🔑 <b>${p.code}</b> (${p.type})</div>`).join('')
+                    ? uPasses.map(p => `<div class="popover-item"><span>🔑 <b>${p.code}</b></span> ${getPasswordBadge(p)}</div>`).join('')
                     : '<div style="color:var(--text-muted); font-size:10px;">Kayıtlı şifre yok</div>';
 
                 return `
           <tr>
             <td>
               <span class="user-hover">
-                ${u.display_name}
+                <b>${u.display_name}</b> <small style="color:var(--text-muted);">(@${u.username})</small>
                 <div class="popover-box">
                   <b style="color:#fff; font-size:12px;">${u.display_name} Şifreleri:</b>
                   <div style="margin-top:6px;">${passListHtml}</div>
@@ -745,3 +793,6 @@
 </body>
 
 </html>
+
+
+

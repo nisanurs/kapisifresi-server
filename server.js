@@ -239,6 +239,14 @@ app.post('/api/admin/users/delete', requireAuth, (req, res) => {
     });
 });
 
+
+// ESP32 Menüsü İçin: Onaylanan Toplam Giriş Sayısı
+app.get('/api/occupancy', (req, res) => {
+    db.get("SELECT COUNT(*) as count FROM logs WHERE access_granted = 1", [], (err, row) => {
+        if (err) return res.status(500).json({ error: err.message });
+        res.json({ count: row ? row.count : 0 });
+    });
+});
 // --- ESP32 API ROTALARI ---
 app.get('/api/events', (req, res) => {
     res.setHeader('Content-Type', 'text/event-stream');
