@@ -91,6 +91,9 @@
             padding: 10px 14px;
             border-radius: 8px;
             border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .profile-item span {
@@ -104,6 +107,45 @@
         .profile-item b {
             font-size: 14px;
             color: var(--text);
+        }
+
+        .name-edit-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 6px 10px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .name-input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-save-name {
+            padding: 6px 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-save-name:hover {
+            background: var(--primary-hover);
         }
 
         .form-group {
@@ -148,6 +190,8 @@
             color: var(--text-muted);
             cursor: pointer;
             font-size: 16px;
+            display: flex;
+            align-items: center;
         }
 
         .btn-submit {
@@ -170,52 +214,8 @@
             background: var(--primary-hover);
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12px;
-        }
-
-        th,
-        td {
-            padding: 8px 10px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
-
-        th {
-            color: var(--text-muted);
-            text-transform: uppercase;
-            font-size: 10px;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-size: 10px;
-            font-weight: 600;
-        }
-
-        .badge-success {
-            background: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-        }
-
-        .badge-warning {
-            background: rgba(245, 158, 11, 0.15);
-            color: #fbbf24;
-        }
-
-        .badge-muted {
-            background: rgba(148, 163, 184, 0.15);
-            color: #94a3b8;
-        }
-
         .alert-box {
-            padding: 10px;
+            padding: 10px 14px;
             border-radius: 8px;
             font-size: 13px;
             margin-bottom: 16px;
@@ -225,7 +225,6 @@
 </head>
 
 <body>
-
     <div class="container">
         <div class="top-bar">
             <h2><iconify-icon icon="lucide:settings-2"></iconify-icon> Ayarlar</h2>
@@ -234,39 +233,37 @@
 
         <div id="alertBox" class="alert-box"></div>
 
-        <!-- 1. PROFİL KARTI -->
         <div class="card">
             <div class="card-title">
                 <iconify-icon icon="lucide:user-check" style="color:var(--primary);"></iconify-icon> Profil Bilgileri
             </div>
             <div class="profile-grid">
-                <div class="profile-item"><span>Kullanıcı Adı</span><b id="uName">...</b></div>
-                <div class="profile-item"><span>Görünen İsim</span><b id="dName">...</b></div>
-                <div class="profile-item"><span>Prefiks</span><b id="pFix" style="color:#38bdf8;">...</b></div>
-                <div class="profile-item"><span>Rol</span><b id="uRole" style="color:#a78bfa;">...</b></div>
+                <div class="profile-item">
+                    <span>Kullanıcı Adı</span>
+                    <b id="uName">...</b>
+                </div>
+
+                <!-- Görünen İsim (Düzenlenebilir Input ve Kaydet Butonu) -->
+                <div class="profile-item">
+                    <span>Görünen İsim</span>
+                    <div class="name-edit-box">
+                        <input type="text" id="dNameInput" class="name-input" placeholder="Görünen İsim">
+                        <button type="button" class="btn-save-name" onclick="saveDisplayName()">Kaydet</button>
+                    </div>
+                </div>
+
+                <div class="profile-item">
+                    <span>E-posta</span>
+                    <b id="uEmail" style="color:#38bdf8; font-size: 13px;">...</b>
+                </div>
+
+                <div class="profile-item">
+                    <span>Prefiks / Rol</span>
+                    <b id="uRole" style="color:#a78bfa;">...</b>
+                </div>
             </div>
         </div>
 
-        <!-- 2. SADECE ADMIN GÖRÜR: SIFIRLAMA TALEPLERİ -->
-        <div class="card" id="adminResetCard" style="display:none;">
-            <div class="card-title">
-                <iconify-icon icon="lucide:key" style="color:#f59e0b;"></iconify-icon> Kullanıcı Şifre Sıfırlama
-                Talepleri
-            </div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Kullanıcı</th>
-                        <th>Onay Kodu</th>
-                        <th>Talep Zamanı</th>
-                        <th>Durum</th>
-                    </tr>
-                </thead>
-                <tbody id="resetTableBody"></tbody>
-            </table>
-        </div>
-
-        <!-- 3. GİRİŞ ŞİFRESİ GÜNCELLEME -->
         <div class="card">
             <div class="card-title">
                 <iconify-icon icon="lucide:lock" style="color:var(--primary);"></iconify-icon> Web Giriş Şifresini
@@ -277,34 +274,39 @@
                     <label>Mevcut Şifreniz</label>
                     <div class="input-wrapper">
                         <input type="password" id="curPass" required>
-                        <button type="button" class="eye-btn" onclick="togglePass('curPass', this)"><iconify-icon
-                                icon="lucide:eye"></iconify-icon></button>
+                        <button type="button" class="eye-btn" onclick="togglePass('curPass', this)">
+                            <iconify-icon icon="lucide:eye"></iconify-icon>
+                        </button>
                     </div>
                 </div>
                 <div class="form-group">
                     <label>Yeni Şifre</label>
                     <div class="input-wrapper">
                         <input type="password" id="newPass" required>
-                        <button type="button" class="eye-btn" onclick="togglePass('newPass', this)"><iconify-icon
-                                icon="lucide:eye"></iconify-icon></button>
+                        <button type="button" class="eye-btn" onclick="togglePass('newPass', this)">
+                            <iconify-icon icon="lucide:eye"></iconify-icon>
+                        </button>
                     </div>
                 </div>
                 <div class="form-group">
                     <label>Yeni Şifre (Tekrar)</label>
                     <div class="input-wrapper">
                         <input type="password" id="confPass" required>
-                        <button type="button" class="eye-btn" onclick="togglePass('confPass', this)"><iconify-icon
-                                icon="lucide:eye"></iconify-icon></button>
+                        <button type="button" class="eye-btn" onclick="togglePass('confPass', this)">
+                            <iconify-icon icon="lucide:eye"></iconify-icon>
+                        </button>
                     </div>
                 </div>
-                <button type="submit" class="btn-submit"><iconify-icon icon="lucide:save"></iconify-icon> Şifremi
-                    Güncelle</button>
+                <button type="submit" class="btn-submit">
+                    <iconify-icon icon="lucide:save"></iconify-icon> Şifremi Güncelle
+                </button>
             </form>
         </div>
-
     </div>
 
     <script>
+        let currentUserId = null;
+
         function togglePass(id, btn) {
             const input = document.getElementById(id);
             const icon = btn.querySelector('iconify-icon');
@@ -327,63 +329,82 @@
         }
 
         async function init() {
-            const res = await fetch('/api/dashboard-data');
-            const data = await res.json();
-            document.getElementById('uName').textContent = data.user.username;
-            document.getElementById('dName').textContent = data.user.display_name;
-            document.getElementById('pFix').textContent = data.user.prefix;
-            document.getElementById('uRole').textContent = data.user.role.toUpperCase();
-
-            if (data.user.role === 'admin') {
-                document.getElementById('adminResetCard').style.display = 'block';
-                loadResetRequests();
+            try {
+                const res = await fetch('/api/dashboard-data');
+                const data = await res.json();
+                if (data.user) {
+                    currentUserId = data.user.id;
+                    document.getElementById('uName').textContent = data.user.username;
+                    document.getElementById('dNameInput').value = data.user.display_name || data.user.username;
+                    document.getElementById('uEmail').textContent = data.user.email || 'Tanımsız';
+                    document.getElementById('uRole').textContent = `${data.user.prefix}XXX (${data.user.role.toUpperCase()})`;
+                }
+            } catch (err) {
+                console.error("Veri yüklenemedi:", err);
             }
         }
 
-        async function loadResetRequests() {
-            const res = await fetch('/api/admin/reset-requests');
-            const data = await res.json();
-            const rBody = document.getElementById('resetTableBody');
-
-            if (!data.requests || data.requests.length === 0) {
-                rBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Bekleyen talep yok.</td></tr>`;
+        // Görünen İsim Kaydetme Fonksiyonu
+        async function saveDisplayName() {
+            const newName = document.getElementById('dNameInput').value.trim();
+            if (!newName) {
+                showAlert('Lütfen geçerli bir görünen isim girin.', true);
                 return;
             }
 
-            rBody.innerHTML = data.requests.map(r => {
-                let badge = '';
-                if (r.status === 'active') badge = `<span class="badge badge-warning">Kod Oluşturuldu</span>`;
-                else if (r.status === 'completed') badge = `<span class="badge badge-success">Tamamlandı</span>`;
-                else badge = `<span class="badge badge-muted">Süresi Doldu</span>`;
+            try {
+                const res = await fetch('/api/user/update-profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: currentUserId,
+                        display_name: newName
+                    })
+                });
 
-                return `
-          <tr>
-            <td><b>${r.display_name}</b></td>
-            <td><b style="color:#38bdf8; font-size:13px; letter-spacing:1px;">${r.reset_code}</b></td>
-            <td style="color:var(--text-muted); font-size:11px;">${r.created_at}</td>
-            <td>${badge}</td>
-          </tr>
-        `;
-            }).join('');
+                const data = await res.json();
+                if (res.ok) {
+                    showAlert(data.message || 'Görünen isminiz güncellendi.');
+                } else {
+                    showAlert(data.error || 'İsim güncellenemedi.', true);
+                }
+            } catch (err) {
+                showAlert('Sunucuyla bağlantı kurulamadı.', true);
+            }
         }
 
+        // Şifre Değiştirme Formu
         document.getElementById('changePassForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const res = await fetch('/api/user/change-password', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    current_password: document.getElementById('curPass').value,
-                    new_password: document.getElementById('newPass').value,
-                    confirm_password: document.getElementById('confPass').value
-                })
-            });
-            const data = await res.json();
-            if (res.ok) {
-                showAlert(data.message);
-                e.target.reset();
-            } else {
-                showAlert(data.error, true);
+            const curPass = document.getElementById('curPass').value;
+            const newPass = document.getElementById('newPass').value;
+            const confPass = document.getElementById('confPass').value;
+
+            if (newPass !== confPass) {
+                showAlert('Yeni şifreler eşleşmiyor!', true);
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/user/change-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: currentUserId,
+                        current_password: curPass,
+                        new_password: newPass,
+                        confirm_password: confPass
+                    })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    showAlert(data.message || 'Şifreniz güncellendi.');
+                    e.target.reset();
+                } else {
+                    showAlert(data.error || 'Şifre güncellenemedi.', true);
+                }
+            } catch (err) {
+                showAlert('Sunucuyla bağlantı kurulamadı.', true);
             }
         });
 

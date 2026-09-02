@@ -1,31 +1,29 @@
 const sqlite3 = require('sqlite3').verbose();
+const path = require('path');
 
-const db = new sqlite3.Database('./database.db', (err) => {
+const dbPath = path.join(__dirname, '..', 'database.db');
+
+const db = new sqlite3.Database(dbPath, (err) => {
     if (err) {
         console.error('Veritabanı bağlantı hatası:', err.message);
     } else {
         console.log('SQLite Veritabanına bağlandı.');
 
-        // 1. Panel Kullanıcıları Tablosu (Web Auth)
+        // 1. Panel Kullanıcıları Tablosu (Email Eklendi)
         db.run(`CREATE TABLE IF NOT EXISTS users (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             username TEXT UNIQUE,
             password TEXT,
             display_name TEXT,
+            email TEXT UNIQUE,
             prefix TEXT UNIQUE,
             role TEXT DEFAULT 'user'
         )`, () => {
-
             db.get("SELECT COUNT(*) as count FROM users", (err, row) => {
                 if (row && row.count === 0) {
-                    const stmt = db.prepare("INSERT INTO users (username, password, display_name, prefix, role) VALUES (?, ?, ?, ?, ?)");
-
-                    // İlk Süper Yönetici (Örn: nisanur)
-                    stmt.run("nisanur", "123456", "Nisanur Sütçü", "1", "admin");
-
-                    // Standart Kullanıcı
-                    stmt.run("ahmet", "123456", "Ahmet Yılmaz", "3", "user");
-
+                    const stmt = db.prepare("INSERT INTO users (username, password, display_name, email, prefix, role) VALUES (?, ?, ?, ?, ?, ?)");
+                    stmt.run("nisanur", "123456", "Nisanur Sütçü", "nisanur@example.com", "1", "admin");
+                    stmt.run("ahmet", "123456", "Ahmet Yılmaz", "ahmet@example.com", "3", "user");
                     stmt.finalize();
                     console.log("[DB] Başlangıç kullanıcıları oluşturuldu.");
                 }
@@ -43,7 +41,7 @@ const db = new sqlite3.Database('./database.db', (err) => {
             timestamp DATETIME DEFAULT (datetime('now', 'localtime'))
         )`);
 
-        // 3. Kapı Şifreleri Tablosu (user_id ile ilişkilendirildi)
+        // 3. Kapı Şifreleri Tablosu
         db.run(`CREATE TABLE IF NOT EXISTS passwords (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER,

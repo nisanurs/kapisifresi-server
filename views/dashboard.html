@@ -40,7 +40,7 @@
             max-width: 1200px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 360px 1fr;
+            grid-template-columns: 380px 1fr;
             gap: 24px;
         }
 
@@ -96,60 +96,21 @@
         .card {
             background: var(--card-bg);
             border: 1px solid var(--border);
-            padding: 22px;
+            padding: 20px;
             border-radius: 16px;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .card-title {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             padding-bottom: 10px;
             border-bottom: 1px solid var(--border);
-        }
-
-        .tabs {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 18px;
-            background: var(--input-bg);
-            padding: 4px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-        }
-
-        .tab-btn {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            background: transparent;
-            border: none;
-            padding: 8px 12px;
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-muted);
-            cursor: pointer;
-            border-radius: 8px;
-        }
-
-        .tab-btn.active {
-            color: #fff;
-            background: var(--primary);
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
         }
 
         .form-group {
@@ -163,12 +124,6 @@
             color: var(--text-muted);
             text-transform: uppercase;
             margin-bottom: 6px;
-        }
-
-        .input-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
         }
 
         input,
@@ -186,16 +141,6 @@
         input:focus,
         select:focus {
             border-color: var(--primary);
-        }
-
-        .eye-btn {
-            position: absolute;
-            right: 12px;
-            background: none;
-            border: none;
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 16px;
         }
 
         .btn {
@@ -237,8 +182,8 @@
 
         .btn-sm {
             width: auto;
-            padding: 6px 12px;
-            font-size: 12px;
+            padding: 5px 10px;
+            font-size: 11px;
         }
 
         .alert-box {
@@ -269,7 +214,7 @@
 
         th,
         td {
-            padding: 10px 12px;
+            padding: 9px 10px;
             text-align: left;
             border-bottom: 1px solid var(--border);
         }
@@ -307,46 +252,6 @@
             color: #818cf8;
         }
 
-        /* Popover Hover */
-        .user-hover {
-            position: relative;
-            cursor: pointer;
-            color: #38bdf8;
-            font-weight: 600;
-        }
-
-        .popover-box {
-            display: none;
-            position: absolute;
-            left: 0;
-            top: 100%;
-            z-index: 50;
-            background: #0f172a;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 12px;
-            min-width: 220px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7);
-        }
-
-        .user-hover:hover .popover-box {
-            display: block;
-        }
-
-        .popover-item {
-            font-size: 11px;
-            padding: 5px 0;
-            border-bottom: 1px solid #1e293b;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .popover-item:last-child {
-            border-bottom: none;
-        }
-
-        /* Sayfalama (Pagination) */
         .pagination {
             display: flex;
             justify-content: space-between;
@@ -374,9 +279,8 @@
 </head>
 
 <body>
-
     <div class="container">
-
+        <!-- HEADER -->
         <header class="header">
             <div class="header-left">
                 <div class="brand-badge"><iconify-icon icon="lucide:shield-check"></iconify-icon></div>
@@ -390,6 +294,12 @@
                 <button class="btn btn-sm btn-success" onclick="openDoorRemote()">
                     <iconify-icon icon="lucide:zap"></iconify-icon> Kapıyı Aç
                 </button>
+
+                <!-- SADECE ADMİNLERDE GÖRÜNEN KULLANICI YÖNETİMİ BUTONU -->
+                <a href="/user" id="adminPanelBtn" class="btn btn-sm" style="display:none; background:#6366f1;">
+                    <iconify-icon icon="lucide:users"></iconify-icon> Kullanıcı Yönetimi
+                </a>
+
                 <a href="/settings" class="btn btn-sm" style="background:#334155;">
                     <iconify-icon icon="lucide:settings"></iconify-icon> Ayarlar
                 </a>
@@ -399,115 +309,54 @@
             </div>
         </header>
 
-        <!-- SOL BLOK: ŞİFRE / KULLANICI YÖNETİMİ -->
+        <!-- SOL BLOK: ŞİFRE TANIMLAMA & KENDİ ŞİFRELERİM -->
         <aside>
+            <!-- 1. ŞİFRE EKLEME KARTI -->
             <div class="card">
-                <div class="tabs">
-                    <button class="tab-btn active" onclick="switchTab('tab-password', this)">
-                        <iconify-icon icon="lucide:key-round"></iconify-icon> Şifre Ekle
-                    </button>
-                    <button class="tab-btn" id="adminTabBtn" style="display:none;"
-                        onclick="switchTab('tab-user', this)">
-                        <iconify-icon icon="lucide:user-plus"></iconify-icon> Kullanıcı Ekle
-                    </button>
+                <div class="card-title">
+                    <span><iconify-icon icon="lucide:key-round" style="color:var(--primary);"></iconify-icon> Yeni Şifre
+                        Tanımla</span>
                 </div>
 
                 <div id="alertBox" class="alert-box"></div>
 
-                <!-- Şifre Ekle -->
-                <div id="tab-password" class="tab-content active">
-                    <form action="/api/passwords/add" method="POST">
-                        <div class="form-group">
-                            <label>4 Haneli Kapı Şifresi</label>
-                            <div style="display: flex; gap: 8px;">
-                                <input type="text" name="code" id="doorCodeInput" maxlength="4" placeholder="Örn: 1234"
-                                    required>
-                                <button type="button" class="btn btn-sm" id="genRandomBtn"
-                                    onclick="generateRandomPass()"
-                                    style="width: auto; white-space: nowrap; background: #0284c7;">
-                                    <iconify-icon icon="lucide:sparkles"></iconify-icon> Rastgele Üret
-                                </button>
-                            </div>
+                <form id="addPasswordForm">
+                    <div class="form-group">
+                        <label>4 Haneli Kapı Şifresi</label>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="doorCodeInput" maxlength="4" placeholder="Örn: 1234" required>
+                            <button type="button" class="btn btn-sm" id="genRandomBtn" onclick="generateRandomPass()"
+                                style="width: auto; white-space: nowrap; background: #0284c7;">
+                                <iconify-icon icon="lucide:sparkles"></iconify-icon> Rastgele
+                            </button>
                         </div>
-                        <div class="form-group">
-                            <label>Şifre Tipi</label>
-                            <select name="type" id="passType" onchange="toggleDuration()">
-                                <option value="permanent">Kalıcı (Süresiz)</option>
-                                <option value="temporary">Süreli (Geçici)</option>
-                                <option value="one_time">Tek Kullanımlık (OTP)</option>
-                            </select>
-                        </div>
-                        <div class="form-group" id="durationGroup" style="display:none;">
-                            <label>Geçerlilik Süresi (Dakika)</label>
-                            <input type="number" name="duration_minutes" placeholder="60">
-                        </div>
-                        <button type="submit" class="btn">
-                            <iconify-icon icon="lucide:save"></iconify-icon> Şifreyi Kaydet
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Kullanıcı Ekle (Admin) -->
-                <div id="tab-user" class="tab-content">
-                    <form id="addUserForm">
-                        <div class="form-group">
-                            <label>Kullanıcı Adı</label>
-                            <input type="text" id="newUsername" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Giriş Şifresi</label>
-                            <div class="input-wrapper">
-                                <input type="password" id="newUserPass" required>
-                                <button type="button" class="eye-btn" onclick="togglePass('newUserPass', this)">
-                                    <iconify-icon icon="lucide:eye"></iconify-icon>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label>Görünen İsim</label>
-                            <input type="text" id="newDisplayName" placeholder="Ahmet Yılmaz">
-                        </div>
-                        <div class="form-group">
-                            <label>Şifre Prefiksi (1-9 Tek Rakam)</label>
-                            <input type="text" id="newPrefix" maxlength="1" pattern="[1-9]" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Rol</label>
-                            <select id="newRole">
-                                <option value="user">Standart Kullanıcı</option>
-                                <option value="admin">Yönetici (Admin)</option>
-                            </select>
-                        </div>
-                        <button type="submit" class="btn">
-                            <iconify-icon icon="lucide:user-check"></iconify-icon> Kullanıcıyı Kaydet
-                        </button>
-                    </form>
-                </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Şifre Tipi</label>
+                        <select id="passType" onchange="toggleDuration()">
+                            <option value="permanent">Kalıcı (Süresiz)</option>
+                            <option value="temporary">Süreli (Geçici)</option>
+                            <option value="one_time">Tek Kullanımlık (OTP)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="durationGroup" style="display:none;">
+                        <label>Geçerlilik Süresi (Dakika)</label>
+                        <input type="number" id="durationMinutesInput" placeholder="60" value="60">
+                    </div>
+                    <button type="submit" class="btn">
+                        <iconify-icon icon="lucide:save"></iconify-icon> Şifreyi Kaydet
+                    </button>
+                </form>
             </div>
 
-            <!-- KULLANICI / ŞİFRE BİLGİ LİSTESİ (POPOVER'LI) -->
-            <div class="card" id="usersListCard" style="display:none;">
-                <div class="card-title">
-                    <span><iconify-icon icon="lucide:users" style="color:var(--primary);"></iconify-icon> Sistem
-                        Kullanıcıları</span>
-                </div>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>İsim</th>
-                            <th>Prefiks</th>
-                            <th style="text-align:right;">İşlem</th>
-                        </tr>
-                    </thead>
-                    <tbody id="userTableBody"></tbody>
-                </table>
-            </div>
-
-            <!-- STANDART KULLANICI İÇİN KENDİ ŞİFRELERİ -->
+            <!-- 2. KENDİ ŞİFRELERİM KARTI -->
             <div class="card" id="myPasswordsCard">
                 <div class="card-title">
                     <span><iconify-icon icon="lucide:key" style="color:var(--primary);"></iconify-icon> Tanımlı
                         Şifrelerim</span>
+                    <button class="btn btn-sm btn-danger" onclick="cleanupExpiredPasswords()">
+                        <iconify-icon icon="lucide:trash-2"></iconify-icon> Süresi Dolanları Sil
+                    </button>
                 </div>
                 <table>
                     <thead>
@@ -522,7 +371,7 @@
             </div>
         </aside>
 
-        <!-- SAĞ BLOK: KAPIDAN GİRİLEN HAREKETLER (SAYFALAMALI) -->
+        <!-- SAĞ BLOK: KAPIDAN GİRİLEN HAREKETLER -->
         <main>
             <div class="card">
                 <div class="card-title">
@@ -545,7 +394,6 @@
                     <tbody id="logTableBody"></tbody>
                 </table>
 
-                <!-- SAYFALAMA KONTROLLERİ -->
                 <div class="pagination">
                     <button class="page-btn" id="prevPageBtn" onclick="changePage(-1)">← Önceki</button>
                     <span id="pageInfo" style="font-size:12px; color:var(--text-muted);">Sayfa 1 / 1</span>
@@ -553,7 +401,6 @@
                 </div>
             </div>
         </main>
-
     </div>
 
     <script>
@@ -562,61 +409,40 @@
         let currentPage = 1;
         const logsPerPage = 8;
 
-        function togglePass(id, btn) {
-            const input = document.getElementById(id);
-            const icon = btn.querySelector('iconify-icon');
-            if (input.type === 'password') {
-                input.type = 'text';
-                icon.setAttribute('icon', 'lucide:eye-off');
-            } else {
-                input.type = 'password';
-                icon.setAttribute('icon', 'lucide:eye');
-            }
-        }
-
-        function switchTab(tabId, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
-            btn.classList.add('active');
-        }
-
         function toggleDuration() {
             const type = document.getElementById('passType').value;
             document.getElementById('durationGroup').style.display = (type === 'temporary') ? 'block' : 'none';
 
-            // Tek kullanımlık veya süreli seçildiğinde otomatik prefiksli şifre üret
             if (type === 'one_time' || type === 'temporary') {
                 generateRandomPass();
             }
         }
 
-        // Kullanıcının prefiksi ile başlayan 4 haneli rastgele şifre üretir
         function generateRandomPass() {
             if (!currentUser || !currentUser.prefix) {
                 showAlert("Kullanıcı prefiksi yüklenemedi!", true);
                 return;
             }
-
-            // 100 ile 999 arasında 3 haneli rastgele sayı üret
             const randomThreeDigits = Math.floor(100 + Math.random() * 900);
             const generatedCode = `${currentUser.prefix}${randomThreeDigits}`;
-
             const codeInput = document.getElementById('doorCodeInput');
             codeInput.value = generatedCode;
-
-            showAlert(`Prefiksinizle (${currentUser.prefix}) başlayan rastgele şifre oluşturuldu: ${generatedCode}`);
+            showAlert(`Prefiksinizle (${currentUser.prefix}) başlayan şifre üretildi: ${generatedCode}`);
         }
 
-        // Şifrenin tipine ve süresine göre dinamik rozet oluşturan yardımcı fonksiyon
         function getPasswordBadge(p) {
             const nowSec = Math.floor(Date.now() / 1000);
 
             if (p.type === 'temporary') {
-                if (p.valid_until && nowSec > p.valid_until) {
+                let validUntil = Number(p.valid_until);
+                if (validUntil > 1000000000000) validUntil = Math.floor(validUntil / 1000);
+
+                const diffSec = validUntil - nowSec;
+
+                if (!validUntil || diffSec <= 0) {
                     return `<span class="badge badge-fail"><iconify-icon icon="lucide:clock-alert"></iconify-icon> SÜRESİ DOLDU</span>`;
                 }
-                const remainingMin = Math.max(0, Math.ceil((p.valid_until - nowSec) / 60));
+                const remainingMin = Math.ceil(diffSec / 60);
                 return `<span class="badge badge-type"><iconify-icon icon="lucide:clock"></iconify-icon> Süreli (${remainingMin} dk kaldı)</span>`;
             } else if (p.type === 'one_time') {
                 return `<span class="badge" style="background: rgba(234, 179, 8, 0.15); color: #facc15;"><iconify-icon icon="lucide:zap"></iconify-icon> Tek Kullanımlık</span>`;
@@ -641,15 +467,15 @@
             document.getElementById('userDisplay').textContent = currentUser.display_name;
             document.getElementById('userRole').textContent = currentUser.role.toUpperCase();
 
+            // Admin veya standart kullanıcı fark etmeksizin sadece kendi şifrelerini filtreleyip göster
+            const myPasses = data.passwords.filter(p => p.user_id === currentUser.id);
+            renderMyPasswords(myPasses);
+
+            // Admin buton kontrolü
             if (currentUser.role === 'admin') {
-                document.getElementById('adminTabBtn').style.display = 'flex';
-                document.getElementById('usersListCard').style.display = 'block';
-                document.getElementById('myPasswordsCard').style.display = 'none';
-                loadAdminUsers(data.passwords);
+                document.getElementById('adminPanelBtn').style.display = 'inline-flex';
             } else {
-                document.getElementById('usersListCard').style.display = 'none';
-                document.getElementById('myPasswordsCard').style.display = 'block';
-                renderMyPasswords(data.passwords);
+                document.getElementById('adminPanelBtn').style.display = 'none';
             }
 
             const codeInput = document.getElementById('doorCodeInput');
@@ -660,63 +486,55 @@
             renderLogs();
         }
 
-        // Standart Kullanıcının Kendi Şifreleri
         function renderMyPasswords(passwords) {
             const tbody = document.getElementById('myPasswordTableBody');
             tbody.innerHTML = passwords.length === 0
-                ? `<tr><td colspan="3" style="text-align:center; color:var(--text-muted);">Aktif şifreniz yok.</td></tr>`
+                ? `<tr><td colspan="3" style="text-align:center; color:var(--text-muted); font-size:12px;">Aktif şifreniz yok.</td></tr>`
                 : passwords.map(p => `
-          <tr>
-            <td><b>${p.code}</b></td>
-            <td>${getPasswordBadge(p)}</td>
-            <td style="text-align:right;">
-              <form action="/api/passwords/delete" method="POST" style="display:inline;">
-                <input type="hidden" name="id" value="${p.id}">
-                <button class="btn btn-sm btn-danger" style="padding:2px 6px;">Sil</button>
-              </form>
-            </td>
-          </tr>
-        `).join('');
+              <tr>
+                <td><b>${p.code}</b></td>
+                <td>${getPasswordBadge(p)}</td>
+                <td style="text-align:right;">
+                  <button class="btn btn-sm btn-danger" onclick="deletePassword(${p.id})">
+                    <iconify-icon icon="lucide:trash"></iconify-icon>
+                  </button>
+                </td>
+              </tr>
+            `).join('');
         }
 
-        // Admin: Kullanıcı Listesi ve Üzerine Gelince Şifreleri Gösteren Popover
-        async function loadAdminUsers(allPasswords) {
-            const res = await fetch('/api/admin/users');
+        async function deletePassword(id) {
+            if (!confirm('Bu şifreyi silmek istediğinize emin misiniz?')) return;
+            const res = await fetch('/api/passwords/delete', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id, user_id: currentUser.id })
+            });
             const data = await res.json();
-            const uBody = document.getElementById('userTableBody');
-
-            uBody.innerHTML = data.users.map(u => {
-                const uPasses = allPasswords.filter(p => p.user_id === u.id);
-                const passListHtml = uPasses.length > 0
-                    ? uPasses.map(p => `<div class="popover-item"><span>🔑 <b>${p.code}</b></span> ${getPasswordBadge(p)}</div>`).join('')
-                    : '<div style="color:var(--text-muted); font-size:10px;">Kayıtlı şifre yok</div>';
-
-                return `
-          <tr>
-            <td>
-              <span class="user-hover">
-                <b>${u.display_name}</b> <small style="color:var(--text-muted);">(@${u.username})</small>
-                <div class="popover-box">
-                  <b style="color:#fff; font-size:12px;">${u.display_name} Şifreleri:</b>
-                  <div style="margin-top:6px;">${passListHtml}</div>
-                </div>
-              </span>
-            </td>
-            <td><span class="badge badge-type">${u.prefix}</span></td>
-            <td style="text-align:right;">
-              ${u.id !== currentUser.id ? `
-                <form action="/api/admin/users/delete" method="POST" style="display:inline;">
-                  <input type="hidden" name="id" value="${u.id}">
-                  <button type="submit" class="btn btn-sm btn-danger" style="padding:2px 6px;"><iconify-icon icon="lucide:trash"></iconify-icon></button>
-                </form>
-              ` : `<span style="font-size:11px; color:var(--text-muted);">Aktif</span>`}
-            </td>
-          </tr>
-        `;
-            }).join('');
+            if (res.ok) {
+                showAlert(data.message || 'Şifre silindi.');
+                loadDashboard();
+            } else {
+                showAlert(data.error || 'Silinemedi!', true);
+            }
         }
 
-        // Sayfalamalı Log Çizimi
+        async function cleanupExpiredPasswords() {
+            if (!confirm('Süresi dolmuş tüm şifrelerinizi silmek istediğinize emin misiniz?')) return;
+            const res = await fetch('/api/passwords/cleanup-expired', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user_id: currentUser.id, role: currentUser.role })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                showAlert(data.message || 'Süresi dolan şifreler silindi.');
+                loadDashboard();
+            } else {
+                showAlert(data.error || 'Temizleme başarısız!', true);
+            }
+        }
+
         function renderLogs() {
             const lBody = document.getElementById('logTableBody');
             const totalPages = Math.ceil(allLogs.length / logsPerPage) || 1;
@@ -735,18 +553,18 @@
             }
 
             lBody.innerHTML = paginatedLogs.map(l => `
-        <tr>
-          <td style="color:var(--text-muted); font-size:12px;">${l.timestamp}</td>
-          <td><b>${l.owner_name}</b></td>
-          <td><span class="badge" style="background:#334155; color:#fff;">${l.entered_code}</span></td>
-          <td>
-            <span class="badge ${l.access_granted ? 'badge-success' : 'badge-fail'}">
-              <iconify-icon icon="${l.access_granted ? 'lucide:check-circle' : 'lucide:x-circle'}"></iconify-icon>
-              ${l.access_granted ? 'ONAYLANDI' : 'REDDEDİLDİ'}
-            </span>
-          </td>
-        </tr>
-      `).join('');
+            <tr>
+              <td style="color:var(--text-muted); font-size:12px;">${l.timestamp}</td>
+              <td><b>${l.owner_name}</b></td>
+              <td><span class="badge" style="background:#334155; color:#fff;">${l.entered_code}</span></td>
+              <td>
+                <span class="badge ${l.access_granted ? 'badge-success' : 'badge-fail'}">
+                  <iconify-icon icon="${l.access_granted ? 'lucide:check-circle' : 'lucide:x-circle'}"></iconify-icon>
+                  ${l.access_granted ? 'ONAYLANDI' : 'REDDEDİLDİ'}
+                </span>
+              </td>
+            </tr>
+          `).join('');
         }
 
         function changePage(delta) {
@@ -754,35 +572,35 @@
             renderLogs();
         }
 
-        // Kullanıcı Ekle AJAX
-        document.getElementById('addUserForm').addEventListener('submit', async (e) => {
+        document.getElementById('addPasswordForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const payload = {
-                username: document.getElementById('newUsername').value,
-                password: document.getElementById('newUserPass').value,
-                display_name: document.getElementById('newDisplayName').value,
-                prefix: document.getElementById('newPrefix').value,
-                role: document.getElementById('newRole').value
-            };
+            const code = document.getElementById('doorCodeInput').value;
+            const type = document.getElementById('passType').value;
+            const duration = document.getElementById('durationMinutesInput').value;
 
-            const res = await fetch('/api/admin/users/add', {
+            const res = await fetch('/api/passwords/add', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
+                body: JSON.stringify({
+                    code,
+                    type,
+                    duration: type === 'temporary' ? duration : null,
+                    user_id: currentUser.id
+                })
             });
+
             const data = await res.json();
             if (res.ok) {
-                showAlert(data.message);
-                e.target.reset();
+                showAlert(data.message || 'Şifre başarıyla kaydedildi.');
+                document.getElementById('doorCodeInput').value = currentUser.prefix;
                 loadDashboard();
             } else {
-                showAlert(data.error, true);
+                showAlert(data.error || 'Şifre eklenemedi!', true);
             }
         });
 
         async function openDoorRemote() {
             await fetch('/api/door/open', { method: 'POST' });
-            showAlert("Kapı açma sinyali ESP32'ye iletildi.");
         }
 
         const evtSource = new EventSource('/api/events');
@@ -793,6 +611,3 @@
 </body>
 
 </html>
-
-
-

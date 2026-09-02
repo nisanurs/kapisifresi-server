@@ -169,7 +169,6 @@
             border: 1px solid rgba(16, 185, 129, 0.3);
         }
 
-        /* Modal */
         .modal {
             display: none;
             position: fixed;
@@ -228,7 +227,6 @@
 </head>
 
 <body>
-
     <div class="auth-card">
         <div class="brand">
             <div class="brand-icon"><iconify-icon icon="lucide:shield-check"></iconify-icon></div>
@@ -236,7 +234,6 @@
             <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Giriş bilgilerinizi giriniz</p>
         </div>
 
-        <!-- HATALI GİRİŞ UYARI KUTUSU -->
         <div id="loginAlert" class="alert-box alert-err" style="display: none;">
             <iconify-icon icon="lucide:alert-triangle" style="font-size: 18px;"></iconify-icon>
             <span>Hatalı kullanıcı adı veya şifre girdiniz!</span>
@@ -266,7 +263,7 @@
         </form>
 
         <div class="link" onclick="openForgotModal()">
-            <iconify-icon icon="lucide:help-circle"></iconify-icon> Şifremi Unuttum?
+            <iconify-icon icon="lucide:mail"></iconify-icon> Şifremi Unuttum
         </div>
     </div>
 
@@ -274,7 +271,8 @@
     <div id="forgotModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 style="font-size: 16px;"><iconify-icon icon="lucide:refresh-cw"></iconify-icon> Şifre Sıfırlama</h3>
+                <h3 style="font-size: 16px;"><iconify-icon icon="lucide:mail"></iconify-icon> E-posta ile Şifre
+                    Sıfırlama</h3>
                 <button onclick="closeForgotModal()"
                     style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:18px;">
                     <iconify-icon icon="lucide:x"></iconify-icon>
@@ -290,7 +288,6 @@
 
             <div id="modalAlert" class="alert-box" style="display: none;"></div>
 
-            <!-- 1. Aşama: Kod İste -->
             <div id="step1">
                 <div class="form-group">
                     <label>Kullanıcı Adınız</label>
@@ -299,11 +296,10 @@
                     </div>
                 </div>
                 <button class="btn-submit" onclick="requestResetCode()">
-                    <iconify-icon icon="lucide:send"></iconify-icon> Sıfırlama Kodu İste
+                    <iconify-icon icon="lucide:send"></iconify-icon> E-postama Doğrulama Kodu Gönder
                 </button>
             </div>
 
-            <!-- 2. Aşama: Kod ve Yeni Şifre -->
             <div id="step2" style="display: none;">
                 <div class="form-group">
                     <label>Kullanıcı Adınız</label>
@@ -312,9 +308,9 @@
                     </div>
                 </div>
                 <div class="form-group">
-                    <label>Adminin Verdiği 6 Haneli Kod</label>
+                    <label>E-postaya Gelen 6 Haneli Kod</label>
                     <div class="input-wrapper">
-                        <input type="text" id="resetCode" maxlength="6" placeholder="Örn: 742175">
+                        <input type="text" id="resetCode" maxlength="6" placeholder="Örn: 582910">
                     </div>
                 </div>
                 <div class="form-group">
@@ -327,14 +323,13 @@
                     </div>
                 </div>
                 <button class="btn-submit" onclick="submitNewPassword()" style="background: #10b981;">
-                    <iconify-icon icon="lucide:check-circle"></iconify-icon> Şifreyi Kaydet
+                    <iconify-icon icon="lucide:check-circle"></iconify-icon> Şifreyi Güncelle
                 </button>
             </div>
         </div>
     </div>
 
     <script>
-        // URL'deki ?error=1 kontrolü
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.has('error')) {
             document.getElementById('loginAlert').style.display = 'flex';
@@ -386,7 +381,7 @@
             if (res.ok) {
                 showModalAlert(data.message);
                 document.getElementById('resetUsername').value = username;
-                setTimeout(() => switchModalStep('step2'), 5000);
+                setTimeout(() => switchModalStep('step2'), 2500);
             } else {
                 showModalAlert(data.error, true);
             }
