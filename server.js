@@ -4,14 +4,15 @@ const path = require('path');
 const nodemailer = require('nodemailer');
 const db = require('./config/db');
 const { requireAuth } = require('./middleware/auth');
-
 const app = express();
 const PORT = 3000;
+
+let sseClients = [];
+let doorUnlockTriggered = false; 
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, 'public')));
-
 app.use(session({
     secret: 'akilli_kapi_guvenlik_anahtari_2026',
     resave: false,
@@ -41,10 +42,7 @@ db.run(`
     else console.log("[DB] Eski şifreler doğru kullanıcı prefikslerine eşitlendi.");
 });
 
-let sseClients = [];
-let doorUnlockTriggered = false;
-
-function notifyClients() {
+function notifyClients() { 
     sseClients.forEach(client => {
         try {
             client.res.write('data: update\n\n');
@@ -94,7 +92,7 @@ app.get('/login', (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'login.html'));
 });
 
-app.post('/login', (req, res) => {
+app.post('/login', (req, res) => { 
     const { username, password } = req.body;
     db.get("SELECT * FROM users WHERE username = ? AND password = ?", [username, password], (err, user) => {
         if (err || !user) {
@@ -136,7 +134,7 @@ app.get('/logout', (req, res) => {
     req.session.destroy(() => res.redirect('/login'));
 });
 
-// --- PROFİL / GÖRÜNEN İSİM GÜNCELLEME (Web + Mobil Uyumlu) ---
+// --- PROFİL / GÖRÜNEN İSİM GÜNCELLEME  ---
 app.post('/api/user/update-profile', (req, res) => {
     const { user_id, display_name } = req.body;
     const targetId = (req.session && req.session.user) ? req.session.user.id : user_id;

@@ -9,9 +9,9 @@ const db = new sqlite3.Database(dbPath, (err) => {
     } else {
         console.log('SQLite Veritabanına bağlandı.');
 
-        // 1. Panel Kullanıcıları Tablosu (Email Eklendi)
+        // Kullanıcı Tablosu
         db.run(`CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id INTEGER PRIMARY KEY AUTOINCREMENT, 
             username TEXT UNIQUE,
             password TEXT,
             display_name TEXT,

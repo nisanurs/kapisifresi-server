@@ -379,7 +379,9 @@
                         <iconify-icon icon="lucide:activity" style="color:var(--primary);"></iconify-icon> Kapı Geçiş
                         Hareketleri
                     </span>
+                    <span id="logCountSuccess" style="font-size:12px; color:var(--text-muted);">Toplam: 0</span>
                     <span id="logCountBadge" style="font-size:12px; color:var(--text-muted);">Toplam: 0</span>
+
                 </div>
 
                 <table>
@@ -539,6 +541,7 @@
             const lBody = document.getElementById('logTableBody');
             const totalPages = Math.ceil(allLogs.length / logsPerPage) || 1;
 
+            document.getElementById('logCountSuccess').textContent = `Başarılı: ${allLogs.filter(l => l.access_granted).length}`;
             document.getElementById('logCountBadge').textContent = `Toplam: ${allLogs.length}`;
             document.getElementById('pageInfo').textContent = `Sayfa ${currentPage} / ${totalPages}`;
             document.getElementById('prevPageBtn').disabled = (currentPage === 1);
